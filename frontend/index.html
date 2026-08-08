@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Where could AI actually help your business? — AI Business Solutions</title>
+<meta name="description" content="Tell us how your business works. We'll show you exactly where AI can help — then let you try it." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#101C34;
+    --navy-deep:#0A1425;
+    --paper:#F3F1EA;
+    --paper-dim:#E7E3D8;
+    --ink:#141A22;
+    --teal:#1F8A70;
+    --teal-dim:#16694F;
+    --amber:#C9862F;
+    --grey-path:#7C8496;
+    --line:rgba(20,26,34,0.12);
+    --line-on-navy:rgba(243,241,234,0.16);
+    --display: 'Fraunces', ui-serif, Georgia, serif;
+    --body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--teal);color:#fff;}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  nav.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,241,234,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-0.01em;text-decoration:none;display:flex;align-items:center;gap:8px;}
+  .brand-mark{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(31,138,112,0.18);}
+  .nav-links{display:flex;gap:28px;align-items:center;font-size:0.92rem;}
+  .nav-links a{text-decoration:none;color:var(--ink);opacity:0.75;}
+  .nav-links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--body);font-weight:600;font-size:0.92rem;
+    padding:11px 20px;border-radius:3px;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--navy);color:var(--paper);}
+  .btn-primary:hover{background:var(--navy-deep);transform:translateY(-1px);}
+  .btn-teal{background:var(--teal);color:#fff;}
+  .btn-teal:hover{background:var(--teal-dim);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  header.hero{background:var(--navy);color:var(--paper);position:relative;overflow:hidden;}
+  header.hero:before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--line-on-navy) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-on-navy) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+    opacity:0.6;
+  }
+  .hero-inner{position:relative;padding:76px 0 40px;}
+  .eyebrow{
+    font-family:var(--mono);font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow:before{content:"";width:22px;height:1px;background:var(--teal);}
+  h1.headline{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(2.1rem, 4.6vw, 3.6rem);
+    line-height:1.08;letter-spacing:-0.015em;
+    max-width:15ch;margin:0 0 22px;
+  }
+  h1.headline em{font-style:italic;color:var(--teal);}
+  .hero-sub{font-size:1.08rem;color:rgba(243,241,234,0.72);max-width:46ch;margin:0 0 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .hero-note{font-size:0.82rem;color:rgba(243,241,234,0.5);font-family:var(--mono);}
+
+  /* ---------- DIAGRAM (signature element) ---------- */
+  .diagram-shell{
+    position:relative;margin-top:56px;
+    border:1px solid var(--line-on-navy);border-radius:4px;
+    background:rgba(255,255,255,0.02);
+    padding:28px 28px 22px;
+  }
+  .diagram-label{
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:rgba(243,241,234,0.45);margin-bottom:18px;
+  }
+  .diagram{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;}
+  .diagram-col{padding:6px 22px;}
+  .diagram-col + .diagram-col{border-left:1px dashed var(--line-on-navy);}
+  .diagram-col-title{
+    font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+    margin-bottom:16px;display:flex;align-items:center;gap:8px;
+  }
+  .diagram-col-title.before{color:var(--grey-path);}
+  .diagram-col-title.after{color:var(--teal);}
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .step{
+    display:flex;align-items:flex-start;gap:12px;padding:10px 0;
+    font-size:0.94rem;
+  }
+  .step:not(:last-child){border-bottom:1px solid rgba(255,255,255,0.05);}
+  .step-num{font-family:var(--mono);font-size:0.75rem;color:rgba(243,241,234,0.35);padding-top:2px;min-width:16px;}
+  .diagram-col.before .step{color:rgba(243,241,234,0.55);}
+  .diagram-col.after .step{color:rgba(243,241,234,0.92);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  section.tight{padding:64px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-eyebrow{
+    font-family:var(--mono);font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--teal-dim);margin-bottom:14px;
+  }
+  h2.section-title{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-0.01em;margin:0 0 14px;line-height:1.16;}
+  .section-desc{color:#4A5262;font-size:1.02rem;max-width:56ch;}
+
+  /* ---------- PROBLEM STRIP ---------- */
+  .problem{background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .problem-cell{background:var(--paper-dim);padding:26px 24px;}
+  .problem-cell .q{font-family:var(--display);font-style:italic;font-size:1.05rem;line-height:1.4;color:var(--ink);margin:0 0 10px;}
+  .problem-cell .who{font-family:var(--mono);font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-path);}
+
+  /* ---------- INDUSTRY PICKER (teaser) ---------- */
+  .industries{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .industry-card{
+    border:1px solid var(--line);background:#fff;padding:22px 18px;border-radius:3px;
+    text-decoration:none;color:var(--ink);transition:border-color .15s ease, transform .15s ease;
+  }
+  .industry-card:hover{border-color:var(--teal);transform:translateY(-2px);}
+  .industry-card .ic{font-size:1.5rem;margin-bottom:10px;display:block;}
+  .industry-card .name{font-weight:600;font-size:0.96rem;margin-bottom:4px;}
+  .industry-card .hint{font-size:0.82rem;color:#6B7280;}
+
+  /* ---------- SOLUTIONS PREVIEW ---------- */
+  .solutions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .solution-cell{background:var(--paper);padding:28px 22px;}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:2px;margin-bottom:14px;
+  }
+  .tag.quick{background:rgba(201,134,47,0.14);color:var(--amber);}
+  .tag.impact{background:rgba(31,138,112,0.14);color:var(--teal-dim);}
+  .tag.workflow{background:rgba(20,26,34,0.08);color:#3A4150;}
+  .solution-cell h3{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:0 0 8px;}
+  .solution-cell p{font-size:0.9rem;color:#565D6B;margin:0;}
+
+  /* ---------- CASE STUDIES ---------- */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .case-card{border:1px solid var(--line);background:#fff;padding:0;border-radius:4px;overflow:hidden;}
+  .case-head{background:var(--navy);color:var(--paper);padding:22px 24px;}
+  .case-head .kicker{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .case-head h3{font-family:var(--display);font-size:1.25rem;font-weight:500;margin:0;}
+  .case-body{padding:22px 24px;}
+  .case-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.9rem;}
+  .case-row:last-child{border-bottom:none;}
+  .case-row .k{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-path);min-width:88px;padding-top:2px;}
+  .case-row .v{color:var(--ink);}
+  .result-pill{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:0.78rem;background:rgba(31,138,112,0.12);color:var(--teal-dim);padding:6px 12px;border-radius:2px;}
+
+  /* ---------- JOURNEY ---------- */
+  .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .journey-step{padding:0 20px 0 0;position:relative;}
+  .journey-step:not(:last-child):after{
+    content:"→";position:absolute;right:-2px;top:6px;color:var(--grey-path);font-size:1.1rem;
+  }
+  .journey-num{font-family:var(--mono);font-size:0.75rem;color:var(--teal-dim);margin-bottom:10px;}
+  .journey-step h4{font-family:var(--display);font-size:1.02rem;font-weight:600;margin:0 0 6px;}
+  .journey-step p{font-size:0.86rem;color:#6B7280;margin:0;}
+
+  /* ---------- CONTACT / CTA ---------- */
+  .cta-band{background:var(--navy);color:var(--paper);border-radius:6px;padding:52px 44px;position:relative;overflow:hidden;}
+  .cta-band:before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line-on-navy) 1px, transparent 1px),linear-gradient(90deg, var(--line-on-navy) 1px, transparent 1px);
+    background-size:36px 36px;mask-image:radial-gradient(ellipse 70% 100% at 100% 100%, black 30%, transparent 85%);
+    opacity:0.5;
+  }
+  .cta-band-inner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;}
+  .cta-band h2{font-family:var(--display);font-weight:500;font-size:1.7rem;max-width:20ch;margin:0 0 10px;}
+  .cta-band p{color:rgba(243,241,234,0.65);max-width:40ch;margin:0;}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .foot-note{font-size:0.82rem;color:#8A8F98;font-family:var(--mono);}
+
+  @media (max-width: 880px){
+    .problem-grid{grid-template-columns:1fr;}
+    .industries{grid-template-columns:repeat(2,1fr);}
+    .solutions-grid{grid-template-columns:1fr;}
+    .cases{grid-template-columns:1fr;}
+    .journey{grid-template-columns:1fr;gap:22px;}
+    .journey-step:not(:last-child):after{display:none;}
+    .diagram{grid-template-columns:1fr;}
+    .diagram-col + .diagram-col{border-left:none;border-top:1px dashed var(--line-on-navy);margin-top:10px;padding-top:16px;}
+    .cta-band-inner{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn, .industry-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="brand-mark"></span>AI Business Solutions</a>
+    <div class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#industries">Industries</a>
+      <a href="#cases">Proof</a>
+      <a href="audit-wizard.html" class="btn btn-primary">Start free audit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">A 5-minute business audit</div>
+    <h1 class="headline">Tell us how your business runs. We'll show you <em>where AI actually helps.</em></h1>
+    <p class="hero-sub">Not "we build anything with AI." A specific, honest answer for your café, clinic, hotel, HR team or shop — with a live demo you can try in the next five minutes.</p>
+    <div class="hero-ctas">
+      <a href="audit-wizard.html" class="btn btn-teal">Run my free AI audit →</a>
+      <a href="#cases" class="btn btn-ghost" style="color:var(--paper);border-color:var(--line-on-navy);">See real examples</a>
+    </div>
+    <div class="hero-note">No signup required · Takes about 5 minutes · Problem first, AI second</div>
+
+    <div class="diagram-shell">
+      <div class="diagram-label">Café · order recommendation → what changes with an AI assistant</div>
+      <div class="diagram">
+        <div class="diagram-col before">
+          <div class="diagram-col-title before"><span class="dot"></span>Before</div>
+          <div class="step"><span class="step-num">01</span>Customer asks staff what to order</div>
+          <div class="step"><span class="step-num">02</span>Staff recalls menu details from memory</div>
+          <div class="step"><span class="step-num">03</span>Recommendation is guesswork or habit</div>
+          <div class="step"><span class="step-num">04</span>Feedback, if any, is never logged</div>
+        </div>
+        <div class="diagram-col after">
+          <div class="diagram-col-title after"><span class="dot"></span>With an AI assistant</div>
+          <div class="step"><span class="step-num">01</span>Customer asks the AI assistant directly</div>
+          <div class="step"><span class="step-num">02</span>Assistant checks the live menu + preferences</div>
+          <div class="step"><span class="step-num">03</span>Assistant recommends specific items, with reasons</div>
+          <div class="step"><span class="step-num">04</span>Staff confirms; feedback is logged automatically</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">01 — The problem</div>
+      <h2 class="section-title">Most businesses don't lack access to AI. They lack a specific answer.</h2>
+      <p class="section-desc">Owners already sense AI is important. What's missing is knowing where it fits their own repetitive tasks — not another generic pitch.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-cell"><p class="q">"What's special here?" — asked forty times a day, answered forty different ways.</p><div class="who">Café / restaurant</div></div>
+      <div class="problem-cell"><p class="q">"What documents do I need?" — reception fields it between every other task.</p><div class="who">Hospital / clinic</div></div>
+      <div class="problem-cell"><p class="q">"What's our leave policy?" — the same question, a different employee, every week.</p><div class="who">HR team</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">02 — Pick a starting point</div>
+      <h2 class="section-title">The same thinking applies across industries</h2>
+      <p class="section-desc">Start the audit with your industry pre-selected, or describe something else entirely.</p>
+    </div>
+    <div class="industries">
+      <a class="industry-card" href="audit-wizard.html?industry=cafe"><span class="ic">☕</span><div class="name">Café / Restaurant</div><div class="hint">Menu Q&A, recommendations</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=hospital"><span class="ic">🏥</span><div class="name">Hospital / Clinic</div><div class="hint">Appointments, policy search</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=hotel"><span class="ic">🛎️</span><div class="name">Hotel</div><div class="hint">Concierge, upsells, requests</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=hr"><span class="ic">🧑‍💼</span><div class="name">HR</div><div class="hint">Policy Q&A, onboarding</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=retail"><span class="ic">🛍️</span><div class="name">Retail</div><div class="hint">Stock, recommendations</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=real_estate"><span class="ic">🏠</span><div class="name">Real Estate</div><div class="hint">Lead qualification</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=education"><span class="ic">🎓</span><div class="name">Education</div><div class="hint">Admissions, doubt-solving</div></a>
+      <a class="industry-card" href="audit-wizard.html?industry=other"><span class="ic">✳️</span><div class="name">Something else</div><div class="hint">Describe your business</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">03 — What the audit finds</div>
+      <h2 class="section-title">Three kinds of opportunity, ranked by effort</h2>
+      <p class="section-desc">Every audit sorts findings into one of three categories, so you know what to do first.</p>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-cell">
+        <span class="tag quick">Quick win</span>
+        <h3>Customer AI Assistant</h3>
+        <p>Answers the questions your team repeats most, on WhatsApp or web, live within weeks.</p>
+      </div>
+      <div class="solution-cell">
+        <span class="tag impact">High impact</span>
+        <h3>Employee AI Assistant</h3>
+        <p>Finds answers inside your own documents and policies instantly, in plain language.</p>
+      </div>
+      <div class="solution-cell">
+        <span class="tag workflow">Automation</span>
+        <h3>Workflow Automation</h3>
+        <p>Removes manual reporting, routing and data entry your team repeats every day.</p>
+      </div>
+      <div class="solution-cell">
+        <span class="tag impact">High impact</span>
+        <h3>Feedback AI</h3>
+        <p>Reads every review and complaint so nothing gets missed, and surfaces real patterns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">04 — Proof, not promises</div>
+      <h2 class="section-title">Systems like this, already built</h2>
+      <p class="section-desc">Representative case studies. Each one follows the same arc: problem, solution, how the AI works, result.</p>
+    </div>
+    <div class="cases">
+      <div class="case-card">
+        <div class="case-head"><div class="kicker">Healthcare</div><h3>Hospital AI Knowledge Assistant</h3></div>
+        <div class="case-body">
+          <div class="case-row"><div class="k">Problem</div><div class="v">Staff searched printed SOPs and insurance manuals for every policy question.</div></div>
+          <div class="case-row"><div class="k">Solution</div><div class="v">A RAG-based search assistant that answers in plain language, with a cited source.</div></div>
+          <div class="case-row"><div class="k">How</div><div class="v">Document ingestion + retrieval-augmented generation, scoped to approved sources only.</div></div>
+          <div class="result-pill">Result: policy lookups dropped from ~6 min to under 20 sec</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-head"><div class="kicker">People operations</div><h3>HR Policy & Onboarding Assistant</h3></div>
+        <div class="case-body">
+          <div class="case-row"><div class="k">Problem</div><div class="v">HR answered the same leave, reimbursement and onboarding questions weekly.</div></div>
+          <div class="case-row"><div class="k">Solution</div><div class="v">An internal chat assistant trained on the HR handbook, escalating edge cases.</div></div>
+          <div class="case-row"><div class="k">How</div><div class="v">Structured knowledge base + LangGraph agent with memory for multi-turn questions.</div></div>
+          <div class="result-pill">Result: ~7 hours/week returned to the HR team</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">05 — How it works</div>
+      <h2 class="section-title">From "what could AI do for me" to a working prototype</h2>
+    </div>
+    <div class="journey">
+      <div class="journey-step"><div class="journey-num">01</div><h4>Describe your business</h4><p>Industry, team size, repetitive tasks, common questions.</p></div>
+      <div class="journey-step"><div class="journey-num">02</div><h4>Get your audit</h4><p>Ranked opportunities with estimated hours and cost saved.</p></div>
+      <div class="journey-step"><div class="journey-num">03</div><h4>Try a live demo</h4><p>Talk to a working assistant built for your industry.</p></div>
+      <div class="journey-step"><div class="journey-num">04</div><h4>Book a deeper audit</h4><p>We scope a real prototype for your specific business.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="cta-band-inner">
+        <div>
+          <h2>Let's find out what AI can actually do for your business.</h2>
+          <p>Five minutes, no signup, and a demo you can try immediately.</p>
+        </div>
+        <a href="audit-wizard.html" class="btn btn-teal">Start my free audit →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-note">AI Business Solutions · Nagpur, Maharashtra · Serving Maharashtra → India → remote</div>
+    <div class="foot-note">Problem first. AI second.</div>
+  </div>
+</footer>
+
+</body>
+</html>

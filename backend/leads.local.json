@@ -1,0 +1,277 @@
+[
+  {
+    "name": "hi",
+    "business_name": "maha",
+    "phone": "hi",
+    "email": null,
+    "industry": "real_estate",
+    "message": null,
+    "audit_snapshot": {
+      "industry": "real_estate",
+      "executive_summary": "For maha: Real estate teams lose leads to slow response times on repetitive listing questions. AI can qualify and respond instantly. You flagged 'We are tired of answering the same question' as a bottleneck \u2014 that's addressed below.",
+      "solutions": [
+        {
+          "title": "Listing Q&A & Lead Qualifier",
+          "category": "Quick Win",
+          "problem_addressed": "Staff repeatedly answer questions like \"What is the rate of this land\".",
+          "how_it_works": "Answers listing questions instantly on WhatsApp and books site visits, qualifying serious buyers.",
+          "estimated_hours_saved_weekly": 8,
+          "estimated_cost_saved_weekly_inr": 6000
+        },
+        {
+          "title": "Property Matching Assistant",
+          "category": "High Impact",
+          "problem_addressed": "Agents spend hours manually matching buyer needs to available inventory.",
+          "how_it_works": "Matches buyer budget, location and requirements against live listings automatically.",
+          "estimated_hours_saved_weekly": 5,
+          "estimated_cost_saved_weekly_inr": 7000
+        },
+        {
+          "title": "Document & Follow-up Automation",
+          "category": "Workflow Automation",
+          "problem_addressed": "Paperwork and follow-up reminders are tracked manually across agents.",
+          "how_it_works": "Auto-generates standard documents and schedules follow-up reminders per lead.",
+          "estimated_hours_saved_weekly": 4,
+          "estimated_cost_saved_weekly_inr": 2000
+        }
+      ],
+      "recommended_demo": "real_estate",
+      "before_after": {
+        "before_steps": [
+          "Lead messages about a listing and waits for a reply",
+          "Agent manually checks availability and pricing",
+          "Property matching is done from memory or spreadsheets",
+          "Follow-ups depend on the agent remembering"
+        ],
+        "after_steps": [
+          "Lead gets an instant AI response on WhatsApp",
+          "Assistant qualifies the lead and books a site visit",
+          "Matching listings are surfaced automatically",
+          "Follow-ups are scheduled automatically; agent closes the deal"
+        ]
+      }
+    },
+    "id": "046b411b-a089-4201-a9ee-c2c9c645158b",
+    "received_at": "2026-08-08T10:25:37.892734+00:00"
+  },
+  {
+    "name": "hi",
+    "business_name": "ranjitt",
+    "phone": "df",
+    "email": null,
+    "industry": "cafe",
+    "message": null,
+    "audit_snapshot": {
+      "industry": "cafe",
+      "executive_summary": "For ranjitt: Caf\u00e9s lose staff time to repeating the same menu, allergen and recommendation answers. A WhatsApp-based AI assistant can absorb that load and even lift average order value. You flagged 'If we answer the customers then what we will do' as a bottleneck \u2014 that's addressed below.",
+      "solutions": [
+        {
+          "title": "WhatsApp Menu & FAQ Assistant",
+          "category": "Quick Win",
+          "problem_addressed": "Staff repeatedly answer questions like \"What are the best what is the price of the food\".",
+          "how_it_works": "A WhatsApp-connected assistant answers instantly from your menu and FAQ data, and hands off to a human for anything unusual.",
+          "estimated_hours_saved_weekly": 6,
+          "estimated_cost_saved_weekly_inr": 3000
+        },
+        {
+          "title": "AI Recommendation Engine",
+          "category": "High Impact",
+          "problem_addressed": "New or hesitant customers don't know what to order and default to the cheapest, most familiar item.",
+          "how_it_works": "Understands stated preferences (sweet, strong, dairy-free) and suggests specific menu items, the way a good waiter would.",
+          "estimated_hours_saved_weekly": 3,
+          "estimated_cost_saved_weekly_inr": 8000
+        },
+        {
+          "title": "Feedback & Review Digest",
+          "category": "Workflow Automation",
+          "problem_addressed": "Owner has no time to read every review or feedback form and misses recurring complaints.",
+          "how_it_works": "Collects feedback from WhatsApp, Google and in-store forms, and emails a weekly digest of themes and urgent issues.",
+          "estimated_hours_saved_weekly": 2,
+          "estimated_cost_saved_weekly_inr": 1500
+        }
+      ],
+      "recommended_demo": "cafe",
+      "before_after": {
+        "before_steps": [
+          "Customer asks a staff member what to order",
+          "Staff member recalls menu details from memory",
+          "Staff member recommends based on guesswork or habit",
+          "Feedback, if any, is never logged"
+        ],
+        "after_steps": [
+          "Customer asks the AI assistant on WhatsApp or a table QR code",
+          "Assistant checks the live menu and stated preferences",
+          "Assistant recommends specific items with reasons",
+          "Staff confirms and personalizes; feedback is logged automatically"
+        ]
+      }
+    },
+    "id": "6bf8ab86-9df5-46d3-b7dc-11273d0a03df",
+    "received_at": "2026-08-08T10:46:42.312755+00:00"
+  },
+  {
+    "name": "hiyrthrdthyrd",
+    "business_name": "ranjitt",
+    "phone": "dfgrtsrtgrf",
+    "email": null,
+    "industry": "cafe",
+    "message": null,
+    "audit_snapshot": {
+      "industry": "cafe",
+      "executive_summary": "For ranjitt: Caf\u00e9s lose staff time to repeating the same menu, allergen and recommendation answers. A WhatsApp-based AI assistant can absorb that load and even lift average order value. You flagged 'If we answer the customers then what we will do' as a bottleneck \u2014 that's addressed below.",
+      "solutions": [
+        {
+          "title": "WhatsApp Menu & FAQ Assistant",
+          "category": "Quick Win",
+          "problem_addressed": "Staff repeatedly answer questions like \"What are the best what is the price of the food\".",
+          "how_it_works": "A WhatsApp-connected assistant answers instantly from your menu and FAQ data, and hands off to a human for anything unusual.",
+          "estimated_hours_saved_weekly": 6,
+          "estimated_cost_saved_weekly_inr": 3000
+        },
+        {
+          "title": "AI Recommendation Engine",
+          "category": "High Impact",
+          "problem_addressed": "New or hesitant customers don't know what to order and default to the cheapest, most familiar item.",
+          "how_it_works": "Understands stated preferences (sweet, strong, dairy-free) and suggests specific menu items, the way a good waiter would.",
+          "estimated_hours_saved_weekly": 3,
+          "estimated_cost_saved_weekly_inr": 8000
+        },
+        {
+          "title": "Feedback & Review Digest",
+          "category": "Workflow Automation",
+          "problem_addressed": "Owner has no time to read every review or feedback form and misses recurring complaints.",
+          "how_it_works": "Collects feedback from WhatsApp, Google and in-store forms, and emails a weekly digest of themes and urgent issues.",
+          "estimated_hours_saved_weekly": 2,
+          "estimated_cost_saved_weekly_inr": 1500
+        }
+      ],
+      "recommended_demo": "cafe",
+      "before_after": {
+        "before_steps": [
+          "Customer asks a staff member what to order",
+          "Staff member recalls menu details from memory",
+          "Staff member recommends based on guesswork or habit",
+          "Feedback, if any, is never logged"
+        ],
+        "after_steps": [
+          "Customer asks the AI assistant on WhatsApp or a table QR code",
+          "Assistant checks the live menu and stated preferences",
+          "Assistant recommends specific items with reasons",
+          "Staff confirms and personalizes; feedback is logged automatically"
+        ]
+      }
+    },
+    "id": "40360125-c811-4bd1-ac4b-c21e87de5fe8",
+    "received_at": "2026-08-08T10:49:21.625926+00:00"
+  },
+  {
+    "name": "hiyrthrdthyrd",
+    "business_name": "ranjitt",
+    "phone": "dfgrtsrtgrf",
+    "email": null,
+    "industry": "cafe",
+    "message": null,
+    "audit_snapshot": {
+      "industry": "cafe",
+      "executive_summary": "For ranjitt: Caf\u00e9s lose staff time to repeating the same menu, allergen and recommendation answers. A WhatsApp-based AI assistant can absorb that load and even lift average order value. You flagged 'If we answer the customers then what we will do' as a bottleneck \u2014 that's addressed below.",
+      "solutions": [
+        {
+          "title": "WhatsApp Menu & FAQ Assistant",
+          "category": "Quick Win",
+          "problem_addressed": "Staff repeatedly answer questions like \"What are the best what is the price of the food\".",
+          "how_it_works": "A WhatsApp-connected assistant answers instantly from your menu and FAQ data, and hands off to a human for anything unusual.",
+          "estimated_hours_saved_weekly": 6,
+          "estimated_cost_saved_weekly_inr": 3000
+        },
+        {
+          "title": "AI Recommendation Engine",
+          "category": "High Impact",
+          "problem_addressed": "New or hesitant customers don't know what to order and default to the cheapest, most familiar item.",
+          "how_it_works": "Understands stated preferences (sweet, strong, dairy-free) and suggests specific menu items, the way a good waiter would.",
+          "estimated_hours_saved_weekly": 3,
+          "estimated_cost_saved_weekly_inr": 8000
+        },
+        {
+          "title": "Feedback & Review Digest",
+          "category": "Workflow Automation",
+          "problem_addressed": "Owner has no time to read every review or feedback form and misses recurring complaints.",
+          "how_it_works": "Collects feedback from WhatsApp, Google and in-store forms, and emails a weekly digest of themes and urgent issues.",
+          "estimated_hours_saved_weekly": 2,
+          "estimated_cost_saved_weekly_inr": 1500
+        }
+      ],
+      "recommended_demo": "cafe",
+      "before_after": {
+        "before_steps": [
+          "Customer asks a staff member what to order",
+          "Staff member recalls menu details from memory",
+          "Staff member recommends based on guesswork or habit",
+          "Feedback, if any, is never logged"
+        ],
+        "after_steps": [
+          "Customer asks the AI assistant on WhatsApp or a table QR code",
+          "Assistant checks the live menu and stated preferences",
+          "Assistant recommends specific items with reasons",
+          "Staff confirms and personalizes; feedback is logged automatically"
+        ]
+      }
+    },
+    "id": "0543efcc-326d-4133-be77-7a69ac980ff7",
+    "received_at": "2026-08-08T10:49:25.017434+00:00"
+  },
+  {
+    "name": "rr",
+    "business_name": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "phone": "r",
+    "email": null,
+    "industry": "cafe",
+    "message": null,
+    "audit_snapshot": {
+      "industry": "cafe",
+      "executive_summary": "For rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr: Caf\u00e9s lose staff time to repeating the same menu, allergen and recommendation answers. A WhatsApp-based AI assistant can absorb that load and even lift average order value.",
+      "solutions": [
+        {
+          "title": "WhatsApp Menu & FAQ Assistant",
+          "category": "Quick Win",
+          "problem_addressed": "Staff repeatedly answer the same questions about menu, ingredients and hours.",
+          "how_it_works": "A WhatsApp-connected assistant answers instantly from your menu and FAQ data, and hands off to a human for anything unusual.",
+          "estimated_hours_saved_weekly": 6,
+          "estimated_cost_saved_weekly_inr": 3000
+        },
+        {
+          "title": "AI Recommendation Engine",
+          "category": "High Impact",
+          "problem_addressed": "New or hesitant customers don't know what to order and default to the cheapest, most familiar item.",
+          "how_it_works": "Understands stated preferences (sweet, strong, dairy-free) and suggests specific menu items, the way a good waiter would.",
+          "estimated_hours_saved_weekly": 3,
+          "estimated_cost_saved_weekly_inr": 8000
+        },
+        {
+          "title": "Feedback & Review Digest",
+          "category": "Workflow Automation",
+          "problem_addressed": "Owner has no time to read every review or feedback form and misses recurring complaints.",
+          "how_it_works": "Collects feedback from WhatsApp, Google and in-store forms, and emails a weekly digest of themes and urgent issues.",
+          "estimated_hours_saved_weekly": 2,
+          "estimated_cost_saved_weekly_inr": 1500
+        }
+      ],
+      "recommended_demo": "cafe",
+      "before_after": {
+        "before_steps": [
+          "Customer asks a staff member what to order",
+          "Staff member recalls menu details from memory",
+          "Staff member recommends based on guesswork or habit",
+          "Feedback, if any, is never logged"
+        ],
+        "after_steps": [
+          "Customer asks the AI assistant on WhatsApp or a table QR code",
+          "Assistant checks the live menu and stated preferences",
+          "Assistant recommends specific items with reasons",
+          "Staff confirms and personalizes; feedback is logged automatically"
+        ]
+      }
+    },
+    "id": "fd8c4dbb-0f7e-458d-b088-bab5b55b8fe0",
+    "received_at": "2026-08-08T11:59:21.675702+00:00"
+  }
+]

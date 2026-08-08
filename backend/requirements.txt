@@ -1,0 +1,15 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+
+# LLM orchestration (Engine A + Engine B)
+langchain==0.3.7
+langchain-core==0.3.15
+langchain-openai==0.2.6
+langchain-google-genai==2.0.4
+langgraph==0.2.45
+
+# Lead storage
+supabase==2.9.1
+
+python-dotenv==1.0.1
