@@ -74,35 +74,224 @@
   .step-panel{display:none;}
   .step-panel.active{display:block;}
 
-  /* Floating Assistant Widget */
-  .chat-widget{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:env(safe-area-inset-bottom);}
-  .chat-trigger{min-width:130px;height:48px;padding:0 16px;border:none;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:0.95rem;cursor:pointer;box-shadow:0 20px 42px rgba(31,138,112,0.18);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s ease, background .15s ease;}
-  .chat-trigger:hover{background:var(--teal-dim);transform:translateY(-2px);}
-  .chat-trigger .ping{width:8px;height:8px;border-radius:50%;background:var(--amber);}
-  .chat-panel{position:fixed;right:18px;bottom:78px;width:min(92vw,420px);max-height:70vh;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s ease, transform .25s ease, visibility .25s ease;}
-  .chat-panel.open{opacity:1;visibility:visible;transform:translateY(0);}
-  .chat-panel-inner{display:flex;flex-direction:column;width:100%;height:100%;border-radius:20px;overflow:hidden;border:1px solid rgba(20,26,34,0.08);background:#fff;box-shadow:0 24px 70px rgba(15,23,42,0.18);}
-  .chat-header{padding:16px 16px 0;display:flex;justify-content:space-between;gap:12px;}
-  .chat-title{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);}
-  .chat-sub{margin-top:6px;font-size:0.9rem;color:#5A6270;line-height:1.4;max-width:240px;}
-  .chat-close{background:transparent;border:none;color:var(--ink);font-size:1.6rem;cursor:pointer;width:38px;height:38px;line-height:1;display:grid;place-items:center;padding:0;}
-  .chat-message-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;}
-  .chat-bubble{max-width:100%;padding:12px 14px;border-radius:16px;line-height:1.5;font-size:0.93rem;white-space:pre-wrap;word-break:break-word;}
-  .chat-bubble.bot{background:var(--paper);color:var(--ink);align-self:flex-start;border-radius:16px 16px 16px 6px;}
-  .chat-bubble.user{background:var(--teal);color:#fff;align-self:flex-end;border-radius:16px 16px 6px 16px;}
-  .chat-suggestions{padding:0 16px 12px 16px;display:flex;flex-wrap:wrap;gap:8px;}
-  .chat-suggestion{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:10px 12px;font-size:0.82rem;cursor:pointer;transition:background .2s ease;}
-  .chat-suggestion:hover{background:var(--navy-deep);}
-  .chat-footer{padding:12px 14px 16px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(20,26,34,0.08);background:#fff;}
-  .chat-input{flex:1;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px;outline:none;}
-  .chat-input:focus{border-color:var(--teal);}
-  .chat-send{width:44px;height:44px;border:none;border-radius:999px;background:var(--teal);color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;}
-  .chat-send:disabled, .chat-input:disabled{opacity:0.6;cursor:not-allowed;}
-  .chat-typing{display:flex;gap:4px;align-items:center;padding:10px 14px;align-self:flex-start;}
-  .chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--grey-path);animation:chatTyping 1s infinite ease-in-out;}
-  .chat-typing span:nth-child(2){animation-delay:.15s;}
-  .chat-typing span:nth-child(3){animation-delay:.3s;}
-  @keyframes chatTyping{0%,60%,100%{opacity:0.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);}}
+  /* Floating Trigger Styling from index.html */
+  .floating-ai-trigger {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--teal);
+    box-shadow: 0 12px 36px rgba(16,28,52,0.3), 0 0 0 3px rgba(31,138,112,0.25);
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .floating-ai-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 44px rgba(16,28,52,0.4), 0 0 0 4px rgba(31,138,112,0.35);
+  }
+  .ai-sparkle { font-size: 1.1rem; }
+  .ai-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+  }
+
+  /* Chat Drawer Window matching index.html */
+  .chat-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 88px;
+    z-index: 1200;
+    width: min(92vw, 420px);
+    height: 540px;
+    max-height: calc(80vh - 80px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.96);
+    transform-origin: bottom right;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    pointer-events: none;
+  }
+  .chat-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .chat-panel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #0F172A;
+    border: 1px solid rgba(31,138,112,0.35);
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-header {
+    padding: 16px 20px;
+    background: #1E293B;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .chat-header-badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .chat-title {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    color: #F8FAFC;
+    margin: 4px 0 2px;
+  }
+  .chat-sub {
+    font-size: 0.82rem;
+    color: #94A3B8;
+    margin: 0;
+  }
+  .chat-close {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color .15s, background .15s;
+  }
+  .chat-close:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+  .chat-message-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0F172A;
+  }
+  .chat-bubble {
+    max-width: 88%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .chat-bubble.bot {
+    background: #1E293B;
+    color: #F8FAFC;
+    align-self: flex-start;
+    border-radius: 14px 14px 14px 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .chat-bubble.user {
+    background: var(--teal);
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-radius: 14px 14px 4px 14px;
+  }
+  .chat-suggestions {
+    padding: 0 20px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #0F172A;
+  }
+  .chat-suggestion {
+    background: #1E293B;
+    color: #38BDF8;
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .chat-suggestion:hover {
+    background: rgba(56,189,248,0.15);
+    border-color: #38BDF8;
+  }
+  .chat-footer {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    background: #1E293B;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .chat-input {
+    flex: 1;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-size: 16px;
+  }
+  .chat-input:focus {
+    border-color: #38BDF8;
+    outline: none;
+  }
+  .chat-send {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background .2s ease;
+  }
+  .chat-send:hover {
+    background: var(--teal-dim);
+  }
+  .chat-typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 10px 14px;
+    align-self: flex-start;
+  }
+  .chat-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94A3B8;
+    animation: asstTyping 1s infinite ease-in-out;
+  }
+  .chat-typing span:nth-child(2) { animation-delay: .15s; }
+  .chat-typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes asstTyping { 0%,60%,100%{opacity:0.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);} }
 
   /* Loading */
   .loading-panel{display:none;text-align:center;padding:70px 20px;}
@@ -186,10 +375,12 @@
   }
 
   @media (max-width: 480px){
-    .chat-widget{right:14px;bottom:14px;}
-    .chat-panel{right:-4px;bottom:74px;width:calc(100vw - 20px);}
-    .chat-trigger{min-width:0;width:52px;height:52px;border-radius:50%;padding:0;}
-    .chat-trigger .label{display:none;}
+    .chat-panel{
+      right: 12px;
+      bottom: 80px;
+      width: calc(100vw - 24px);
+      height: 480px;
+    }
   }
 </style>
 </head>
@@ -328,34 +519,36 @@
   </div>
 </main>
 
-<!-- Floating AI Audit Assistant (Sticky "Need Help?" button) -->
-<div class="chat-widget" id="asstWidget">
-  <div class="chat-panel" id="asstPanel">
-    <div class="chat-panel-inner">
-      <div class="chat-header">
-        <div>
-          <div class="chat-title">AI Audit Assistant</div>
-          <div class="chat-sub">Stuck on a question? Ask me — I won't guess your answers for you.</div>
-        </div>
-        <button class="chat-close" id="asstClose" aria-label="Close chat">✕</button>
+<!-- Floating AI Trigger Button (Matching Index Style) -->
+<button id="asstTrigger" class="floating-ai-trigger" aria-label="Open AI Assistant">
+  <span class="ai-sparkle">✨</span>
+  <span>AI Assistant</span>
+  <span class="ai-online-dot"></span>
+</button>
+
+<!-- Compact Floating AI Audit Assistant Drawer -->
+<div class="chat-panel" id="asstPanel">
+  <div class="chat-panel-inner">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-badge">✨ AI Assistant</div>
+        <h3 class="chat-title">Audit Assistant</h3>
+        <p class="chat-sub">Ask questions about your processes or form steps</p>
       </div>
-      <div class="chat-message-list" id="asstMessageList"></div>
-      <div class="chat-suggestions" id="asstSuggestions"></div>
-      <div class="chat-footer">
-        <input type="text" class="chat-input" id="asstInput" placeholder="Ask about this step…" autocomplete="off" />
-        <button class="chat-send" id="asstSend" aria-label="Send message">➤</button>
-      </div>
+      <button class="chat-close" id="asstClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-message-list" id="asstMessageList"></div>
+    <div class="chat-suggestions" id="asstSuggestions"></div>
+    <div class="chat-footer">
+      <input type="text" class="chat-input" id="asstInput" placeholder="Ask a question..." autocomplete="off" />
+      <button class="chat-send" id="asstSend" aria-label="Send message">➤</button>
     </div>
   </div>
-  <button class="chat-trigger" id="asstTrigger">
-    <span class="ping" id="asstPing"></span>
-    <span class="label">💬 Need help?</span>
-  </button>
 </div>
 
 <!-- Define Backend API Base URL -->
 <script>
-  window.API_BASE_URL = "http://127.0.0.1:8000";
+  window.API_BASE_URL = "https://ai-business-solution.onrender.com";
 </script>
 <script src="js/api.js"></script>
 <script>
@@ -598,7 +791,6 @@
   const asstPanel = document.getElementById("asstPanel");
   const asstTrigger = document.getElementById("asstTrigger");
   const asstClose = document.getElementById("asstClose");
-  const asstPing = document.getElementById("asstPing");
   const asstMessageList = document.getElementById("asstMessageList");
   const asstSuggestionsEl = document.getElementById("asstSuggestions");
   const asstInputEl = document.getElementById("asstInput");
@@ -674,7 +866,6 @@
 
   function openAsstChatWidget() {
     asstPanel.classList.add("open");
-    asstPing.style.display = "none";
     if (!wizardChatStarted) {
       wizardChatStarted = true;
       addAsstChatMessage(

@@ -97,29 +97,271 @@
   .hero-copy{grid-area:copy;max-width:640px;}
   .hero-side{grid-area:side;display:flex;flex-direction:column;gap:20px;align-items:flex-end;}
   .hero-chat-summary{margin-top:22px;font-size:0.95rem;color:rgba(243,241,234,0.85);max-width:34rem;line-height:1.6;}
-  .hero-chat-panel{width:100%;background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(16,28,52,0.08);box-shadow:0 32px 80px rgba(15,23,42,0.12);}
-  .hero-chat-header{padding:20px 22px 14px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;}
-  .diagram-shell{grid-area:diagram;}
-  .hero-chat-label{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
-  .hero-chat-title{font-family:var(--display);font-size:1.08rem;line-height:1.25;margin:0;color:var(--navy);}
-  .hero-chat-badge{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);background:rgba(16,28,52,0.06);border-radius:999px;padding:8px 12px;white-space:nowrap;}
-  .hero-chat-log{display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:260px;overflow-y:auto;padding:0 22px 16px;background:var(--paper);}
-  .hero-chat-bubble{max-width:100%;padding:12px 14px;border-radius:16px;line-height:1.5;font-size:0.94rem;white-space:pre-wrap;word-break:break-word;}
-  .hero-chat-bubble.bot{background:#fff;color:var(--ink);align-self:flex-start;border-radius:16px 16px 16px 6px;border:1px solid rgba(20,26,34,0.08);}
-  .hero-chat-bubble.user{background:var(--navy);color:#fff;align-self:flex-end;border-radius:16px 16px 6px 16px;}
-  .hero-chat-suggestions{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 16px;}
-  .hero-chat-button{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:background .2s ease;}
-  .hero-chat-button:hover{background:var(--teal-dim);}
-  .hero-chat-footer{display:flex;gap:10px;align-items:center;padding:16px 22px 22px;background:#fff;border-top:1px solid rgba(16,28,52,0.06);}
-  .hero-chat-typing{display:flex;gap:4px;align-items:center;padding:10px 14px;align-self:flex-start;}
-  .hero-chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--grey-path);animation:heroTyping 1s infinite ease-in-out;}
-  .hero-chat-typing span:nth-child(2){animation-delay:.15s;}
-  .hero-chat-typing span:nth-child(3){animation-delay:.3s;}
-  @keyframes heroTyping{0%,60%,100%{opacity:0.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);}}
-  .hero-chat-send:disabled, .hero-chat-input:disabled{opacity:0.6;cursor:not-allowed;}
-  .hero-chat-input{flex:1;height:44px;padding:0 14px;border:1px solid rgba(16,28,52,0.12);border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px;}
-  .hero-chat-input:focus{border-color:var(--teal);outline:none;}
-  .hero-chat-send{width:44px;height:44px;border:none;border-radius:999px;background:var(--teal);color:#fff;font-size:1rem;cursor:pointer;}
+  
+  /* Hero AI Feature Card */
+  .hero-ai-card {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--line-on-navy);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+  .hero-ai-card-badge {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .hero-ai-card-title {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--paper);
+    margin: 0 0 10px;
+  }
+  .hero-ai-card-desc {
+    font-size: 0.92rem;
+    color: rgba(243,241,234,0.75);
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+  .hero-ai-card-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Floating AI Trigger Button */
+  .floating-ai-trigger {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--teal);
+    box-shadow: 0 12px 36px rgba(16,28,52,0.3), 0 0 0 3px rgba(31,138,112,0.25);
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .floating-ai-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 44px rgba(16,28,52,0.4), 0 0 0 4px rgba(31,138,112,0.35);
+  }
+  .ai-sparkle { font-size: 1.1rem; }
+  .ai-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+  }
+
+  /* Homepage Chat Modal Drawer */
+  .hero-chat-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 24px;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  .hero-chat-modal.open {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-chat-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 20, 37, 0.5);
+    backdrop-filter: blur(4px);
+  }
+  .hero-chat-modal-content {
+    position: relative;
+    width: min(92vw, 420px);
+    height: min(600px, 80vh);
+    max-height: calc(100dvh - 60px);
+    background: #0F172A;
+    border: 1px solid rgba(31,138,112,0.35);
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform .25s ease;
+  }
+  .hero-chat-modal.open .hero-chat-modal-content {
+    transform: translateY(0);
+  }
+  .hero-chat-modal-header {
+    padding: 18px 20px;
+    background: #1E293B;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .hero-chat-header-badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .hero-chat-modal-title {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    color: #F8FAFC;
+    margin: 4px 0 2px;
+  }
+  .hero-chat-modal-sub {
+    font-size: 0.82rem;
+    color: #94A3B8;
+    margin: 0;
+  }
+  .hero-chat-modal-close {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color .15s, background .15s;
+  }
+  .hero-chat-modal-close:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+  .hero-chat-log {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0F172A;
+  }
+  .hero-chat-bubble {
+    max-width: 88%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hero-chat-bubble.bot {
+    background: #1E293B;
+    color: #F8FAFC;
+    align-self: flex-start;
+    border-radius: 14px 14px 14px 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-chat-bubble.user {
+    background: var(--teal);
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-radius: 14px 14px 4px 14px;
+  }
+  .hero-chat-suggestions {
+    padding: 0 20px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #0F172A;
+  }
+  .hero-chat-button {
+    background: #1E293B;
+    color: #38BDF8;
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .hero-chat-button:hover {
+    background: rgba(56,189,248,0.15);
+    border-color: #38BDF8;
+  }
+  .hero-chat-footer {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    background: #1E293B;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .hero-chat-input {
+    flex: 1;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-size: 16px;
+  }
+  .hero-chat-input:focus {
+    border-color: #38BDF8;
+    outline: none;
+  }
+  .hero-chat-send {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background .2s ease;
+  }
+  .hero-chat-send:hover {
+    background: var(--teal-dim);
+  }
+  .hero-chat-typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 10px 14px;
+    align-self: flex-start;
+  }
+  .hero-chat-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94A3B8;
+    animation: heroTyping 1s infinite ease-in-out;
+  }
+  .hero-chat-typing span:nth-child(2) { animation-delay: .15s; }
+  .hero-chat-typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes heroTyping { 0%,60%,100%{opacity:0.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);} }
   .hero-chat-summary{color:rgba(243,241,234,0.85);}
   .eyebrow{
     font-family:var(--mono);font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;
@@ -348,22 +590,17 @@
         <a href="#cases" class="btn btn-ghost" style="color:var(--paper);border-color:var(--line-on-navy);">See real examples</a>
       </div>
       <div class="hero-note">No signup required · Takes about 5 minutes · Problem first, AI second</div>
-      <div class="hero-chat-summary">Understand your business problem → explain how AI could solve it → demonstrate capability → collect a qualified lead.</div>
+  
     </div>
     <div class="hero-side">
-      <div class="hero-chat-panel" id="heroChatPanel">
-        <div class="hero-chat-header">
-          <div>
-            <div class="hero-chat-label">AI business consultant + lead qualification assistant</div>
-            <h3 class="hero-chat-title">Understand business problems faster with an expert assistant.</h3>
-          </div>
-          <span class="hero-chat-badge">Live demo</span>
-        </div>
-        <div class="hero-chat-log" id="heroChatLog"></div>
-        <div class="hero-chat-suggestions" id="heroChatSuggestions"></div>
-        <div class="hero-chat-footer">
-          <input id="heroChatInput" class="hero-chat-input" type="text" placeholder="Describe the business problem you're spending too much time on..." autocomplete="off" />
-          <button id="heroChatSend" class="hero-chat-send" type="button" aria-label="Send message">➤</button>
+      <div class="hero-ai-card">
+        <div class="hero-ai-card-badge">✨ Interactive AI Assistant</div>
+        <h3 class="hero-ai-card-title">Where can AI save your business time?</h3>
+        <p class="hero-ai-card-desc">Ask our AI assistant a quick question about your repeat tasks, bottlenecks, or how the AI audit works.</p>
+        <div class="hero-ai-card-actions">
+          <button class="btn btn-teal" onclick="openHeroChatModal()">
+            <span style="font-size:1.1rem">✨</span> Ask AI Assistant
+          </button>
         </div>
       </div>
     </div>
@@ -523,28 +760,79 @@
   </div>
 </footer>
 
+<!-- Floating AI Assistant Trigger Button -->
+<button id="floatingAiBtn" class="floating-ai-trigger" onclick="toggleHeroChatModal()" aria-label="Open AI Assistant">
+  <span class="ai-sparkle">✨</span>
+  <span>AI Assistant</span>
+  <span class="ai-online-dot"></span>
+</button>
+
+<!-- Homepage Chatbot Modal Drawer -->
+<div id="heroChatModal" class="hero-chat-modal" aria-hidden="true">
+  <div class="hero-chat-modal-overlay" onclick="closeHeroChatModal()"></div>
+  <div class="hero-chat-modal-content">
+    <div class="hero-chat-modal-header">
+      <div>
+        <div class="hero-chat-header-badge">✨ AI Assistant</div>
+        <h3 class="hero-chat-modal-title">Ask AI Business Solutions</h3>
+        <p class="hero-chat-modal-sub">Clear answers on how AI streamlines your processes</p>
+      </div>
+      <button class="hero-chat-modal-close" onclick="closeHeroChatModal()" aria-label="Close Assistant">✕</button>
+    </div>
+    <div class="hero-chat-log" id="heroChatLog"></div>
+    <div class="hero-chat-suggestions" id="heroChatSuggestions"></div>
+    <div class="hero-chat-footer">
+      <input id="heroChatInput" class="hero-chat-input" type="text" placeholder="Ask a question or describe a repeat task..." autocomplete="off" />
+      <button id="heroChatSend" class="hero-chat-send" type="button" aria-label="Send message">➤</button>
+    </div>
+  </div>
+</div>
+<script>
+  window.API_BASE_URL = "https://ai-business-solution.onrender.com";
+</script>
 <script src="js/api.js"></script>
 <script>
   const heroSessionId = getOrCreateSessionId() + "_audit_assistant";
   const heroLog = document.getElementById("heroChatLog");
   const heroSuggestions = document.getElementById("heroChatSuggestions");
+  const heroChatModal = document.getElementById("heroChatModal");
+
+  let heroChatStarted = false;
+  let heroBusy = false;
+
+  function openHeroChatModal() {
+    heroChatModal.classList.add("open");
+    heroChatModal.setAttribute("aria-hidden", "false");
+    if (!heroChatStarted) {
+      initHeroChat();
+      heroChatStarted = true;
+    }
+    setTimeout(() => {
+      const input = document.getElementById("heroChatInput");
+      if (input) input.focus();
+    }, 250);
+  }
+
+  function closeHeroChatModal() {
+    heroChatModal.classList.remove("open");
+    heroChatModal.setAttribute("aria-hidden", "true");
+  }
+
+  function toggleHeroChatModal() {
+    if (heroChatModal.classList.contains("open")) {
+      closeHeroChatModal();
+    } else {
+      openHeroChatModal();
+    }
+  }
 
   function shouldStartAudit(text) {
     const normalized = text.trim().toLowerCase();
-    return ["yes","start","let's do it","let me do it","i want the audit","start audit","i want the audit","sure","go ahead"].some((phrase) => normalized.includes(phrase));
-  }
-
-  function shouldShowConnect(text) {
-    const normalized = text.trim().toLowerCase();
-    return ["completed","done","finished","i completed","i finished","audit complete","audit is complete"].some((phrase) => normalized.includes(phrase));
+    return ["yes", "start", "let's do it", "let me do it", "i want the audit", "start audit", "sure", "go ahead"].some((phrase) => normalized.includes(phrase));
   }
 
   function openAudit() {
     window.location.href = "audit-wizard.html";
-  }
-
-  function openConnect() {
-    window.location.href = "audit-wizard.html#contact";
   }
 
   function addHeroMessage(text, sender) {
@@ -566,10 +854,11 @@
   }
 
   function setHeroBusy(busy) {
+    heroBusy = busy;
     const input = document.getElementById("heroChatInput");
     const send = document.getElementById("heroChatSend");
-    input.disabled = busy;
-    send.disabled = busy;
+    if (input) input.disabled = busy;
+    if (send) send.disabled = busy;
   }
 
   function setHeroSuggestions(items) {
@@ -584,30 +873,21 @@
     });
   }
 
-  let heroBusy = false;
-
   async function sendHeroMessage(text) {
     if (heroBusy) return;
     const input = document.getElementById("heroChatInput");
     const message = text.trim();
     if (!message) return;
     addHeroMessage(message, "user");
-    input.value = "";
+    if (input) input.value = "";
     heroSuggestions.innerHTML = "";
 
     if (shouldStartAudit(message)) {
-      addHeroMessage("Absolutely! 🚀 Let's get started with the AI Audit.", "bot");
+      addHeroMessage("Taking you right to the free AI Audit now... 🚀", "bot");
       setTimeout(openAudit, 600);
       return;
     }
 
-    if (shouldShowConnect(message)) {
-      addHeroMessage("Great! 🎉 The next step is to discuss the opportunities identified. Let's connect with the team.", "bot");
-      setTimeout(openConnect, 600);
-      return;
-    }
-
-    heroBusy = true;
     setHeroBusy(true);
     const typingEl = showHeroTyping();
     try {
@@ -618,18 +898,17 @@
     } catch (err) {
       typingEl.remove();
       console.error("Audit assistant error:", err);
-      addHeroMessage("Sorry, I can't reach the audit assistant right now (" + (err?.message || "connection failed") + "). You can still start the audit directly below.", "bot");
-      setHeroSuggestions(["✨ Start AI Audit"]);
+      addHeroMessage("I'm here to help! Ask me how the audit works, what problems it solves, or start the free audit anytime.", "bot");
+      setHeroSuggestions(["✨ Start AI Audit", "What problems does the audit solve?", "How does the audit work?"]);
     } finally {
-      heroBusy = false;
       setHeroBusy(false);
-      input.focus();
+      if (input) input.focus();
     }
   }
 
   function initHeroChat() {
-    addHeroMessage("Hi! 👋 I can help you discover where AI could make the biggest impact in your business. Our AI Audit looks at your current processes and identifies practical opportunities for AI automation and improvement. Want to see what the AI Audit can do for your business?", "bot");
-    setHeroSuggestions(["✨ Start AI Audit", "How does the audit work?", "I have a question"]);
+    addHeroMessage("Hi! 👋 I'm your AI Business Assistant. I can help you discover where AI could make the biggest impact in your business. Ask me anything about our AI Audit or processes!", "bot");
+    setHeroSuggestions(["✨ Start AI Audit", "What problems does the audit solve?", "How does the audit work?"]);
   }
 
   document.getElementById("heroChatSend").addEventListener("click", () => sendHeroMessage(document.getElementById("heroChatInput").value));
@@ -639,8 +918,6 @@
       document.getElementById("heroChatSend").click();
     }
   });
-
-  initHeroChat();
 </script>
 <script>
   const navToggle = document.getElementById('navToggle');
