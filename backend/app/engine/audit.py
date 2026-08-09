@@ -102,10 +102,33 @@ async def _generate_with_llm(payload: AuditRequest) -> AuditResponse:
 
 
 def _get_chat_model():
-    """Use OpenAI-compatible APIs via LangChain's ChatOpenAI and `GROQ_API_KEY`."""
-    from langchain_openai import ChatOpenAI
+    """Returns Groq or fallback model instance based on available environment variables."""
+    groq_key = os.getenv("GROQ_API_KEY")
+    if groq_key:
+        from langchain_groq import ChatGroq
 
-    return ChatOpenAI(model="gpt-4o-mini", temperature=0.4, timeout=LLM_TIMEOUT_SECONDS)
+        return ChatGroq(
+            model="llama-3.3-70b-versatile",
+            api_key=groq_key,
+            temperature=0.4,
+            timeout=LLM_TIMEOUT_SECONDS,
+        )
+    elif os.getenv("OPENAI_API_KEY"):
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            model="gpt-4o-mini",
+            temperature=0.4,
+            timeout=LLM_TIMEOUT_SECONDS,
+        )
+    else:
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        return ChatGoogleGenerativeAI(
+            model="gemini-1.5-flash",
+            temperature=0.4,
+            timeout=LLM_TIMEOUT_SECONDS,
+        )
 
 
 # --------------------------------------------------------------------------

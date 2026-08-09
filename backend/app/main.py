@@ -29,7 +29,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.engine.audit import generate_business_audit
-from app.engine.graph import run_demo_turn
+from app.engine.graph import run_demo_turn, run_audit_assistant_turn
 from app.schemas import (
     AuditRequest,
     AuditResponse,
@@ -106,6 +106,12 @@ async def audit_endpoint(payload: AuditRequest) -> AuditResponse:
 async def demo_chat_endpoint(payload: ChatRequest) -> ChatResponse:
     """Single turn of an industry-specific interactive demo agent."""
     return await run_demo_turn(payload)
+
+
+@app.post("/api/v1/audit-assistant/chat", response_model=ChatResponse, tags=["audit-assistant"])
+async def audit_assistant_chat_endpoint(payload: ChatRequest) -> ChatResponse:
+    """Single turn with the dedicated AI Audit Conversion Assistant."""
+    return await run_audit_assistant_turn(payload)
 
 
 # --------------------------------------------------------------------------

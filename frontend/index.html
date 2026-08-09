@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Where could AI actually help your business? — AI Business Solutions</title>
 <meta name="description" content="Tell us how your business works. We'll show you exactly where AI can help — then let you try it." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  html,body{overflow-x:hidden;max-width:100%;}
   body{
     margin:0;
     background:var(--paper);
@@ -34,6 +35,7 @@
     font-family:var(--body);
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
   }
   a{color:inherit;}
   img{max-width:100%;display:block;}
@@ -47,20 +49,33 @@
     background:rgba(243,241,234,0.86);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
   }
-  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  nav.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:68px;}
   .brand{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-0.01em;text-decoration:none;display:flex;align-items:center;gap:8px;}
   .brand-mark{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(31,138,112,0.18);}
   .nav-links{display:flex;gap:28px;align-items:center;font-size:0.92rem;}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:0.75;}
   .nav-links a:hover{opacity:1;}
+
+  /* mobile menu toggle: hidden on desktop, shown under the 720px breakpoint below */
+  .nav-toggle{
+    display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+    width:42px;height:42px;border:1px solid var(--line);border-radius:4px;
+    background:transparent;padding:0;cursor:pointer;flex-shrink:0;
+  }
+  .nav-toggle-bar{display:block;width:18px;height:2px;background:var(--ink);transition:transform .2s ease, opacity .2s ease;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .btn{
     display:inline-flex;align-items:center;gap:8px;
     font-family:var(--body);font-weight:600;font-size:0.92rem;
     padding:11px 20px;border-radius:3px;text-decoration:none;
     border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease;
   }
-  .btn-primary{background:var(--navy);color:var(--paper);}
+  .btn-primary{background:var(--navy);color:#fff !important;}
+  .nav-links .btn-primary{color:#fff !important;}
   .btn-primary:hover{background:var(--navy-deep);transform:translateY(-1px);}
   .btn-teal{background:var(--teal);color:#fff;}
   .btn-teal:hover{background:var(--teal-dim);transform:translateY(-1px);}
@@ -78,7 +93,34 @@
     mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
     opacity:0.6;
   }
-  .hero-inner{position:relative;padding:76px 0 40px;}
+  .hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);grid-template-areas:"copy side" "diagram diagram";gap:32px;align-items:start;padding:76px 0 40px;}
+  .hero-copy{grid-area:copy;max-width:640px;}
+  .hero-side{grid-area:side;display:flex;flex-direction:column;gap:20px;align-items:flex-end;}
+  .hero-chat-summary{margin-top:22px;font-size:0.95rem;color:rgba(243,241,234,0.85);max-width:34rem;line-height:1.6;}
+  .hero-chat-panel{width:100%;background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(16,28,52,0.08);box-shadow:0 32px 80px rgba(15,23,42,0.12);}
+  .hero-chat-header{padding:20px 22px 14px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;}
+  .diagram-shell{grid-area:diagram;}
+  .hero-chat-label{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .hero-chat-title{font-family:var(--display);font-size:1.08rem;line-height:1.25;margin:0;color:var(--navy);}
+  .hero-chat-badge{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);background:rgba(16,28,52,0.06);border-radius:999px;padding:8px 12px;white-space:nowrap;}
+  .hero-chat-log{display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:260px;overflow-y:auto;padding:0 22px 16px;background:var(--paper);}
+  .hero-chat-bubble{max-width:100%;padding:12px 14px;border-radius:16px;line-height:1.5;font-size:0.94rem;white-space:pre-wrap;word-break:break-word;}
+  .hero-chat-bubble.bot{background:#fff;color:var(--ink);align-self:flex-start;border-radius:16px 16px 16px 6px;border:1px solid rgba(20,26,34,0.08);}
+  .hero-chat-bubble.user{background:var(--navy);color:#fff;align-self:flex-end;border-radius:16px 16px 6px 16px;}
+  .hero-chat-suggestions{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 16px;}
+  .hero-chat-button{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:background .2s ease;}
+  .hero-chat-button:hover{background:var(--teal-dim);}
+  .hero-chat-footer{display:flex;gap:10px;align-items:center;padding:16px 22px 22px;background:#fff;border-top:1px solid rgba(16,28,52,0.06);}
+  .hero-chat-typing{display:flex;gap:4px;align-items:center;padding:10px 14px;align-self:flex-start;}
+  .hero-chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--grey-path);animation:heroTyping 1s infinite ease-in-out;}
+  .hero-chat-typing span:nth-child(2){animation-delay:.15s;}
+  .hero-chat-typing span:nth-child(3){animation-delay:.3s;}
+  @keyframes heroTyping{0%,60%,100%{opacity:0.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);}}
+  .hero-chat-send:disabled, .hero-chat-input:disabled{opacity:0.6;cursor:not-allowed;}
+  .hero-chat-input{flex:1;height:44px;padding:0 14px;border:1px solid rgba(16,28,52,0.12);border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px;}
+  .hero-chat-input:focus{border-color:var(--teal);outline:none;}
+  .hero-chat-send{width:44px;height:44px;border:none;border-radius:999px;background:var(--teal);color:#fff;font-size:1rem;cursor:pointer;}
+  .hero-chat-summary{color:rgba(243,241,234,0.85);}
   .eyebrow{
     font-family:var(--mono);font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;
     color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:22px;
@@ -207,16 +249,69 @@
   footer .foot-note{font-size:0.82rem;color:#8A8F98;font-family:var(--mono);}
 
   @media (max-width: 880px){
+    .hero-inner{grid-template-columns:1fr;grid-template-areas:"copy" "side" "diagram";gap:0;}
+    .hero-side{align-items:stretch;}
     .problem-grid{grid-template-columns:1fr;}
     .industries{grid-template-columns:repeat(2,1fr);}
-    .solutions-grid{grid-template-columns:1fr;}
+    .solutions-grid{grid-template-columns:repeat(2,1fr);}
     .cases{grid-template-columns:1fr;}
     .journey{grid-template-columns:1fr;gap:22px;}
     .journey-step:not(:last-child):after{display:none;}
     .diagram{grid-template-columns:1fr;}
     .diagram-col + .diagram-col{border-left:none;border-top:1px dashed var(--line-on-navy);margin-top:10px;padding-top:16px;}
     .cta-band-inner{flex-direction:column;align-items:flex-start;}
+    .hero-chat-panel{margin-top:24px;}
+    .hero-chat-panel{max-width:100%;}
+
+    /* section padding — desktop values are too generous once everything stacks */
+    section{padding:56px 0;}
+    section.tight{padding:40px 0;}
+    .section-head{margin-bottom:32px;}
+    .hero-inner{padding:52px 0 32px;}
+    .diagram-shell{margin-top:36px;padding:22px 20px 18px;}
+
+    .problem-cell{padding:20px 18px;}
+    .industry-card{padding:18px 14px;}
+    .solution-cell{padding:20px 18px;}
+    .case-head{padding:18px 20px;}
+    .case-body{padding:18px 20px;}
+    .case-row{gap:10px;}
+    .cta-band{padding:36px 26px;}
+    .hero-chat-log{min-height:150px;max-height:220px;}
   }
+
+  @media (max-width: 720px){
+    /* ---- nav: collapse links into a dropdown behind the hamburger ---- */
+    .nav-toggle{display:flex;}
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      box-shadow:0 12px 24px rgba(16,28,52,0.08);
+      max-height:0;overflow:hidden;opacity:0;
+      transition:max-height .25s ease, opacity .2s ease;
+      padding:0 28px;
+    }
+    .nav-links.open{max-height:340px;opacity:1;padding:10px 28px 22px;}
+    .nav-links a{width:100%;padding:13px 0;opacity:1;border-bottom:1px solid var(--line);}
+    .nav-links .btn{width:100%;justify-content:center;margin-top:12px;}
+  }
+
+  @media (max-width: 480px){
+    .wrap{padding:0 18px;}
+    h1.headline{font-size:1.9rem;}
+    .hero-sub{font-size:0.98rem;}
+    .hero-ctas .btn{width:100%;justify-content:center;}
+    section{padding:44px 0;}
+    section.tight{padding:32px 0;}
+    .industries{grid-template-columns:repeat(2,1fr);gap:8px;}
+    .industry-card{padding:16px 12px;}
+    .solutions-grid{grid-template-columns:1fr;}
+    .cta-band{padding:28px 20px;}
+    .cta-band h2{font-size:1.4rem;}
+    .cta-band-inner .btn{width:100%;justify-content:center;}
+  }
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .btn, .industry-card{transition:none;}
@@ -228,7 +323,12 @@
 <nav class="top">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="brand-mark"></span>AI Business Solutions</a>
-    <div class="nav-links">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <div class="nav-links" id="navMenu">
       <a href="#problem">The problem</a>
       <a href="#industries">Industries</a>
       <a href="#cases">Proof</a>
@@ -239,14 +339,34 @@
 
 <header class="hero">
   <div class="wrap hero-inner">
-    <div class="eyebrow">A 5-minute business audit</div>
-    <h1 class="headline">Tell us how your business runs. We'll show you <em>where AI actually helps.</em></h1>
-    <p class="hero-sub">Not "we build anything with AI." A specific, honest answer for your café, clinic, hotel, HR team or shop — with a live demo you can try in the next five minutes.</p>
-    <div class="hero-ctas">
-      <a href="audit-wizard.html" class="btn btn-teal">Run my free AI audit →</a>
-      <a href="#cases" class="btn btn-ghost" style="color:var(--paper);border-color:var(--line-on-navy);">See real examples</a>
+    <div class="hero-copy">
+      <div class="eyebrow">A 5-minute business audit</div>
+      <h1 class="headline">Tell us how your business runs. We'll show you <em>where AI actually helps.</em></h1>
+      <p class="hero-sub">Not "we build anything with AI." A specific, honest answer for your café, clinic, hotel, HR team or shop — with a live demo you can try in the next five minutes.</p>
+      <div class="hero-ctas">
+        <a href="audit-wizard.html" class="btn btn-teal">Run my free AI audit →</a>
+        <a href="#cases" class="btn btn-ghost" style="color:var(--paper);border-color:var(--line-on-navy);">See real examples</a>
+      </div>
+      <div class="hero-note">No signup required · Takes about 5 minutes · Problem first, AI second</div>
+      <div class="hero-chat-summary">Understand your business problem → explain how AI could solve it → demonstrate capability → collect a qualified lead.</div>
     </div>
-    <div class="hero-note">No signup required · Takes about 5 minutes · Problem first, AI second</div>
+    <div class="hero-side">
+      <div class="hero-chat-panel" id="heroChatPanel">
+        <div class="hero-chat-header">
+          <div>
+            <div class="hero-chat-label">AI business consultant + lead qualification assistant</div>
+            <h3 class="hero-chat-title">Understand business problems faster with an expert assistant.</h3>
+          </div>
+          <span class="hero-chat-badge">Live demo</span>
+        </div>
+        <div class="hero-chat-log" id="heroChatLog"></div>
+        <div class="hero-chat-suggestions" id="heroChatSuggestions"></div>
+        <div class="hero-chat-footer">
+          <input id="heroChatInput" class="hero-chat-input" type="text" placeholder="Describe the business problem you're spending too much time on..." autocomplete="off" />
+          <button id="heroChatSend" class="hero-chat-send" type="button" aria-label="Send message">➤</button>
+        </div>
+      </div>
+    </div>
 
     <div class="diagram-shell">
       <div class="diagram-label">Café · order recommendation → what changes with an AI assistant</div>
@@ -403,5 +523,138 @@
   </div>
 </footer>
 
+<script src="js/api.js"></script>
+<script>
+  const heroSessionId = getOrCreateSessionId() + "_audit_assistant";
+  const heroLog = document.getElementById("heroChatLog");
+  const heroSuggestions = document.getElementById("heroChatSuggestions");
+
+  function shouldStartAudit(text) {
+    const normalized = text.trim().toLowerCase();
+    return ["yes","start","let's do it","let me do it","i want the audit","start audit","i want the audit","sure","go ahead"].some((phrase) => normalized.includes(phrase));
+  }
+
+  function shouldShowConnect(text) {
+    const normalized = text.trim().toLowerCase();
+    return ["completed","done","finished","i completed","i finished","audit complete","audit is complete"].some((phrase) => normalized.includes(phrase));
+  }
+
+  function openAudit() {
+    window.location.href = "audit-wizard.html";
+  }
+
+  function openConnect() {
+    window.location.href = "audit-wizard.html#contact";
+  }
+
+  function addHeroMessage(text, sender) {
+    const bubble = document.createElement("div");
+    bubble.className = `hero-chat-bubble ${sender}`;
+    bubble.textContent = text;
+    heroLog.appendChild(bubble);
+    heroLog.scrollTop = heroLog.scrollHeight;
+    return bubble;
+  }
+
+  function showHeroTyping() {
+    const el = document.createElement("div");
+    el.className = "hero-chat-typing";
+    el.innerHTML = "<span></span><span></span><span></span>";
+    heroLog.appendChild(el);
+    heroLog.scrollTop = heroLog.scrollHeight;
+    return el;
+  }
+
+  function setHeroBusy(busy) {
+    const input = document.getElementById("heroChatInput");
+    const send = document.getElementById("heroChatSend");
+    input.disabled = busy;
+    send.disabled = busy;
+  }
+
+  function setHeroSuggestions(items) {
+    heroSuggestions.innerHTML = "";
+    (items || []).forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "hero-chat-button";
+      button.textContent = item;
+      button.addEventListener("click", () => sendHeroMessage(item));
+      heroSuggestions.appendChild(button);
+    });
+  }
+
+  let heroBusy = false;
+
+  async function sendHeroMessage(text) {
+    if (heroBusy) return;
+    const input = document.getElementById("heroChatInput");
+    const message = text.trim();
+    if (!message) return;
+    addHeroMessage(message, "user");
+    input.value = "";
+    heroSuggestions.innerHTML = "";
+
+    if (shouldStartAudit(message)) {
+      addHeroMessage("Absolutely! 🚀 Let's get started with the AI Audit.", "bot");
+      setTimeout(openAudit, 600);
+      return;
+    }
+
+    if (shouldShowConnect(message)) {
+      addHeroMessage("Great! 🎉 The next step is to discuss the opportunities identified. Let's connect with the team.", "bot");
+      setTimeout(openConnect, 600);
+      return;
+    }
+
+    heroBusy = true;
+    setHeroBusy(true);
+    const typingEl = showHeroTyping();
+    try {
+      const res = await Api.auditAssistantChat({ session_id: heroSessionId, industry: "other", message });
+      typingEl.remove();
+      addHeroMessage(res.reply, "bot");
+      setHeroSuggestions(res.suggested_replies || []);
+    } catch (err) {
+      typingEl.remove();
+      console.error("Audit assistant error:", err);
+      addHeroMessage("Sorry, I can't reach the audit assistant right now (" + (err?.message || "connection failed") + "). You can still start the audit directly below.", "bot");
+      setHeroSuggestions(["✨ Start AI Audit"]);
+    } finally {
+      heroBusy = false;
+      setHeroBusy(false);
+      input.focus();
+    }
+  }
+
+  function initHeroChat() {
+    addHeroMessage("Hi! 👋 I can help you discover where AI could make the biggest impact in your business. Our AI Audit looks at your current processes and identifies practical opportunities for AI automation and improvement. Want to see what the AI Audit can do for your business?", "bot");
+    setHeroSuggestions(["✨ Start AI Audit", "How does the audit work?", "I have a question"]);
+  }
+
+  document.getElementById("heroChatSend").addEventListener("click", () => sendHeroMessage(document.getElementById("heroChatInput").value));
+  document.getElementById("heroChatInput").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      document.getElementById("heroChatSend").click();
+    }
+  });
+
+  initHeroChat();
+</script>
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  navMenu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 </body>
 </html>

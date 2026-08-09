@@ -45,6 +45,15 @@ const Api = {
   },
 
   /**
+   * Dedicated AI Audit Conversion Assistant — explains the audit, helps with
+   * questions while filling it out, and nudges toward completion/connect.
+   * @param {{session_id: string, industry: string, message: string}} payload
+   */
+  auditAssistantChat(payload) {
+    return _post("/api/v1/audit-assistant/chat", payload);
+  },
+
+  /**
    * Capture a lead from the CTA / booking form.
    * @param {object} payload matches backend LeadRequest schema
    */
