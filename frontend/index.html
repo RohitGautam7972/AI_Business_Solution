@@ -390,6 +390,14 @@
     font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
     color:rgba(243,241,234,0.45);margin-bottom:18px;
   }
+  /* Mobile Before/After switcher — hidden on desktop, where both columns show side by side */
+  .diagram-tabs{display:none;gap:8px;margin-bottom:14px;}
+  .diagram-tab{
+    flex:1;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;
+    padding:9px 10px;border-radius:3px;border:1px solid var(--line-on-navy);
+    background:transparent;color:rgba(243,241,234,0.55);cursor:pointer;transition:background .15s ease,color .15s ease;
+  }
+  .diagram-tab.active{background:rgba(31,138,112,0.16);border-color:var(--teal);color:var(--paper);}
   .diagram{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;}
   .diagram-col{padding:6px 22px;}
   .diagram-col + .diagram-col{border-left:1px dashed var(--line-on-navy);}
@@ -499,25 +507,45 @@
     .cases{grid-template-columns:1fr;}
     .journey{grid-template-columns:1fr;gap:22px;}
     .journey-step:not(:last-child):after{display:none;}
+
+    /* diagram: swap "both columns stacked" for a one-panel-at-a-time tab switcher, so
+       the hero doesn't dump 8 lines of text on screen before the user even scrolls */
+    .diagram-tabs{display:flex;}
     .diagram{grid-template-columns:1fr;}
-    .diagram-col + .diagram-col{border-left:none;border-top:1px dashed var(--line-on-navy);margin-top:10px;padding-top:16px;}
+    .diagram-col{display:none;}
+    .diagram-col.active{display:block;}
+    .diagram-col + .diagram-col{border-left:none;border-top:none;margin-top:0;padding-top:6px;}
+
     .cta-band-inner{flex-direction:column;align-items:flex-start;}
     .hero-chat-panel{margin-top:24px;}
     .hero-chat-panel{max-width:100%;}
+
+    /* hero rhythm — tighten the vertical stack so it reads as sections, not one long paragraph */
+    .eyebrow{margin-bottom:16px;}
+    h1.headline{margin-bottom:16px;}
+    .hero-sub{margin-bottom:22px;}
+    .hero-ctas{margin-bottom:12px;}
+    .hero-chat-summary{margin-top:16px;font-size:0.86rem;line-height:1.55;}
+    .hero-ai-card{padding:20px;margin-top:22px;}
+    .hero-ai-card-desc{margin-bottom:16px;}
 
     /* section padding — desktop values are too generous once everything stacks */
     section{padding:56px 0;}
     section.tight{padding:40px 0;}
     .section-head{margin-bottom:32px;}
     .hero-inner{padding:52px 0 32px;}
-    .diagram-shell{margin-top:36px;padding:22px 20px 18px;}
+    .diagram-shell{margin-top:28px;padding:20px 18px 16px;}
 
     .problem-cell{padding:20px 18px;}
     .industry-card{padding:18px 14px;}
     .solution-cell{padding:20px 18px;}
     .case-head{padding:18px 20px;}
     .case-body{padding:18px 20px;}
-    .case-row{gap:10px;}
+
+    /* case rows: label-beside-value gets cramped and text-heavy on narrow screens —
+       stack the label above the value instead so each line has room to breathe */
+    .case-row{flex-direction:column;gap:4px;padding:12px 0;}
+    .case-row .k{min-width:0;}
     .cta-band{padding:36px 26px;}
     .hero-chat-log{min-height:150px;max-height:220px;}
   }
@@ -541,17 +569,49 @@
 
   @media (max-width: 480px){
     .wrap{padding:0 18px;}
-    h1.headline{font-size:1.9rem;}
+    h1.headline{font-size:1.9rem;line-height:1.14;}
     .hero-sub{font-size:0.98rem;}
+    .hero-note{font-size:0.76rem;line-height:1.5;}
+    .hero-ctas{flex-direction:column;}
     .hero-ctas .btn{width:100%;justify-content:center;}
+
+    .diagram-shell{padding:16px 14px 14px;}
+    .diagram-label{font-size:0.68rem;margin-bottom:12px;}
+    .step{font-size:0.9rem;padding:9px 0;gap:10px;}
+
     section{padding:44px 0;}
     section.tight{padding:32px 0;}
+    .section-head{margin-bottom:26px;}
+    h2.section-title{line-height:1.22;}
+    .section-desc{font-size:0.95rem;}
+
+    /* problem quotes: give each card a touch more room so the italic text
+       doesn't read as one dense block */
+    .problem-cell{padding:18px 16px;}
+    .problem-cell .q{font-size:1rem;}
+
     .industries{grid-template-columns:repeat(2,1fr);gap:8px;}
     .industry-card{padding:16px 12px;}
     .solutions-grid{grid-template-columns:1fr;}
+    .solution-cell p{font-size:0.88rem;}
+
+    .case-head{padding:16px 18px;}
+    .case-head h3{font-size:1.1rem;}
+    .case-body{padding:16px 18px;}
+    .case-row{font-size:0.88rem;}
+    .case-row .k{font-size:0.68rem;}
+
+    .journey-step p{font-size:0.84rem;}
+
     .cta-band{padding:28px 20px;}
     .cta-band h2{font-size:1.4rem;}
+    .cta-band p{font-size:0.92rem;}
     .cta-band-inner .btn{width:100%;justify-content:center;}
+
+    .floating-ai-trigger{right:16px;bottom:16px;padding:11px 16px;font-size:0.88rem;}
+    .floating-ai-trigger span:not(.ai-sparkle):not(.ai-online-dot){display:none;}
+    .hero-chat-modal{padding:0;}
+    .hero-chat-modal-content{width:100%;height:100dvh;max-height:100dvh;border-radius:0;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -584,13 +644,14 @@
     <div class="hero-copy">
       <div class="eyebrow">A 5-minute business audit</div>
       <h1 class="headline">Tell us how your business runs. We'll show you <em>where AI actually helps.</em></h1>
-      <p class="hero-sub">Not "we build anything with AI." A specific, honest answer for your café, clinic, hotel, HR team or shop — with a live demo you can try in the next five minutes.</p>
+      <p class="hero-sub">Your business doesn't need more AI.
+It needs the right AI.</p>
       <div class="hero-ctas">
         <a href="audit-wizard.html" class="btn btn-teal">Run my free AI audit →</a>
         <a href="#cases" class="btn btn-ghost" style="color:var(--paper);border-color:var(--line-on-navy);">See real examples</a>
       </div>
       <div class="hero-note">No signup required · Takes about 5 minutes · Problem first, AI second</div>
-  
+      <div class="hero-chat-summary">Understand your business problem → explain how AI could solve it → demonstrate capability → collect a qualified lead.</div>
     </div>
     <div class="hero-side">
       <div class="hero-ai-card">
@@ -607,15 +668,19 @@
 
     <div class="diagram-shell">
       <div class="diagram-label">Café · order recommendation → what changes with an AI assistant</div>
+      <div class="diagram-tabs" id="diagramTabs" role="tablist">
+        <button type="button" class="diagram-tab active" data-target="before" role="tab" aria-selected="true">Before</button>
+        <button type="button" class="diagram-tab" data-target="after" role="tab" aria-selected="false">With AI</button>
+      </div>
       <div class="diagram">
-        <div class="diagram-col before">
+        <div class="diagram-col before active" data-panel="before">
           <div class="diagram-col-title before"><span class="dot"></span>Before</div>
           <div class="step"><span class="step-num">01</span>Customer asks staff what to order</div>
           <div class="step"><span class="step-num">02</span>Staff recalls menu details from memory</div>
           <div class="step"><span class="step-num">03</span>Recommendation is guesswork or habit</div>
           <div class="step"><span class="step-num">04</span>Feedback, if any, is never logged</div>
         </div>
-        <div class="diagram-col after">
+        <div class="diagram-col after" data-panel="after">
           <div class="diagram-col-title after"><span class="dot"></span>With an AI assistant</div>
           <div class="step"><span class="step-num">01</span>Customer asks the AI assistant directly</div>
           <div class="step"><span class="step-num">02</span>Assistant checks the live menu + preferences</div>
@@ -787,9 +852,7 @@
     </div>
   </div>
 </div>
-<script>
-  window.API_BASE_URL = "https://ai-business-solution.onrender.com";
-</script>
+
 <script src="js/api.js"></script>
 <script>
   const heroSessionId = getOrCreateSessionId() + "_audit_assistant";
@@ -920,6 +983,27 @@
   });
 </script>
 <script>
+  // Diagram Before/After tab switcher (only visible/active on mobile widths via CSS;
+  // on desktop both columns show side by side regardless of this state)
+  const diagramTabs = document.getElementById('diagramTabs');
+  if (diagramTabs) {
+    const diagramTabButtons = diagramTabs.querySelectorAll('.diagram-tab');
+    const diagramPanels = document.querySelectorAll('.diagram-col');
+    diagramTabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        diagramTabButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+        diagramPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.getAttribute('data-panel') === target);
+        });
+      });
+    });
+  }
+
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
   navToggle.addEventListener('click', () => {
