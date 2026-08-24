@@ -1,21 +1,16 @@
 """
-Engine A — Fast AI Audit Generator.
+Engine A — Fast, LLM-Enhanced Business Audit Generator.
 
 Design goal: respond in well under 2 seconds, always return a schema-valid
 AuditResponse, and never hard-fail the demo just because no LLM API key is
-configured. Strategy:
-
-  1. If `GROQ_API_KEY` is present, use LangChain's `with_structured_output`
-     against AuditResponse for a real, personalized single-pass generation.
-  2. If no key is configured, or the LLM call raises/times out, fall back to
-     a deterministic, industry-aware rule engine (`_build_fallback_audit`)
-     so the product works out of the box in a demo/sales-call setting.
+configured or an API call fails.
 """
 
 from __future__ import annotations
 
 import os
-from typing import List
+import traceback
+from typing import Dict, Any, List
 
 from app.schemas import (
     AISolution,
@@ -27,6 +22,10 @@ from app.schemas import (
 )
 
 LLM_TIMEOUT_SECONDS = 8
+_GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# Global in-memory session audit cache shared across engines
+SESSION_AUDIT_CACHE: Dict[str, Dict[str, Any]] = {}
 
 
 # --------------------------------------------------------------------------
@@ -34,17 +33,44 @@ LLM_TIMEOUT_SECONDS = 8
 # --------------------------------------------------------------------------
 
 async def generate_business_audit(payload: AuditRequest) -> AuditResponse:
+    audit_res: AuditResponse
+    
     if _llm_available():
         try:
-            return await _generate_with_llm(payload)
-        except Exception:
-            # Never let a flaky LLM call break the sales demo.
-            pass
-    return _build_fallback_audit(payload)
+            audit_res = await _generate_with_llm(payload)
+        except Exception as exc:
+            print(f"[ENGINE A LLM ERROR]: {exc}. Falling back to deterministic profile.")
+            traceback.print_exc()
+            audit_res = _build_fallback_audit(payload)
+    else:
+        audit_res = _build_fallback_audit(payload)
+
+    # ----------------------------------------------------------------------
+    # CACHE SYNCHRONIZATION FOR CHATBOT ASSISTANT
+    # ----------------------------------------------------------------------
+    try:
+        session_id = getattr(payload, "session_id", None) or "default_session"
+        clean_id = session_id.replace("_audit_assistant", "")
+        
+        # Convert Pydantic AuditResponse model to dictionary for the assistant
+        audit_dict = audit_res.model_dump() if hasattr(audit_res, "model_dump") else audit_res.dict()
+        
+        # Inject business name into cache dictionary if present
+        if payload.business_name:
+            audit_dict["business_name"] = payload.business_name
+
+        # Cache under both raw and normalized session keys
+        SESSION_AUDIT_CACHE[clean_id] = audit_dict
+        SESSION_AUDIT_CACHE[f"{clean_id}_audit_assistant"] = audit_dict
+        SESSION_AUDIT_CACHE[session_id] = audit_dict
+    except Exception as cache_err:
+        print(f"[SESSION CACHE ERROR]: Failed to cache audit for chat assistant: {cache_err}")
+
+    return audit_res
 
 
 def _llm_available() -> bool:
-    return bool(os.getenv("GROQ_API_KEY"))
+    return bool(os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
 
 
 # --------------------------------------------------------------------------
@@ -57,30 +83,32 @@ async def _generate_with_llm(payload: AuditRequest) -> AuditResponse:
     llm = _get_chat_model()
     structured_llm = llm.with_structured_output(AuditResponse)
 
+    tasks_str = ", ".join(payload.repetitive_tasks) if payload.repetitive_tasks else "Not provided"
+    questions_str = ", ".join(payload.common_customer_questions) if payload.common_customer_questions else "Not provided"
+    biz_name = payload.business_name or "the business"
+    industry_str = payload.industry.value if hasattr(payload.industry, "value") else str(payload.industry)
+
     prompt = ChatPromptTemplate.from_messages(
         [
             (
                 "system",
-                "You are an AI solutions consultant. Given a small/medium "
-                "business's profile, produce a realistic, non-hyped audit: "
-                "one Quick Win, one High Impact, and one Workflow Automation "
-                "solution. Be concrete and specific to the industry and the "
-                "tasks/questions provided. Estimate hours and INR saved per "
-                "week conservatively. Keep language plain, no jargon. "
-                "Also produce a 3-4 step 'before' workflow (human-only) and "
-                "a 3-4 step 'after' workflow (AI-assisted, human-confirmed) "
-                "for the before_after field. Set recommended_demo to the "
-                "industry key that best matches: cafe, restaurant, hospital, "
-                "hotel, hr, retail, real_estate, education, or other.",
+                "You are a specialized AI solutions consultant. Given a small/medium "
+                "business's operational profile, produce a realistic, highly specific audit.\n\n"
+                "Strict Rules:\n"
+                "1. Executive Summary: Write a 2-sentence summary tailored to {business_name} in the {industry} sector.\n"
+                "2. Solutions: Produce EXACTLY 3 solutions — one 'Quick Win', one 'High Impact', and one 'Workflow Automation'.\n"
+                "3. Domain Match: All problem descriptions and mechanisms MUST strictly match the {industry} sector and the user's reported tasks. NEVER include POS or sales reporting for hospitals, real estate, or HR.\n"
+                "4. Workflow Steps: Produce 3-4 'before_steps' (human-only) and 3-4 'after_steps' (AI-assisted, human-confirmed) for before_after.\n"
+                "5. recommended_demo MUST be set strictly to the industry key: {industry}.",
             ),
             (
                 "human",
+                "Business Name: {business_name}\n"
                 "Industry: {industry}\n"
-                "Business name: {business_name}\n"
-                "Team size: {team_size}\n"
-                "Repetitive tasks: {tasks}\n"
-                "Common customer questions: {questions}\n"
-                "Biggest bottleneck: {bottleneck}\n"
+                "Team Size: {team_size} employees\n"
+                "Repetitive Tasks: {tasks}\n"
+                "Common Customer Questions: {questions}\n"
+                "Biggest Bottleneck: {bottleneck}\n"
                 "City: {city}",
             ),
         ]
@@ -89,11 +117,11 @@ async def _generate_with_llm(payload: AuditRequest) -> AuditResponse:
     chain = prompt | structured_llm
     result = await chain.ainvoke(
         {
-            "industry": payload.industry.value,
-            "business_name": payload.business_name or "Not provided",
+            "industry": industry_str,
+            "business_name": biz_name,
             "team_size": payload.team_size,
-            "tasks": ", ".join(payload.repetitive_tasks) or "Not provided",
-            "questions": ", ".join(payload.common_customer_questions) or "Not provided",
+            "tasks": tasks_str,
+            "questions": questions_str,
             "bottleneck": payload.biggest_bottleneck or "Not provided",
             "city": payload.city or "Not provided",
         }
@@ -108,9 +136,9 @@ def _get_chat_model():
         from langchain_groq import ChatGroq
 
         return ChatGroq(
-            model="llama-3.3-70b-versatile",
+            model=_GROQ_MODEL,
             api_key=groq_key,
-            temperature=0.4,
+            temperature=0.3,
             timeout=LLM_TIMEOUT_SECONDS,
         )
     elif os.getenv("OPENAI_API_KEY"):
@@ -118,7 +146,8 @@ def _get_chat_model():
 
         return ChatOpenAI(
             model="gpt-4o-mini",
-            temperature=0.4,
+            api_key=os.getenv("OPENAI_API_KEY"),
+            temperature=0.3,
             timeout=LLM_TIMEOUT_SECONDS,
         )
     else:
@@ -126,7 +155,7 @@ def _get_chat_model():
 
         return ChatGoogleGenerativeAI(
             model="gemini-1.5-flash",
-            temperature=0.4,
+            temperature=0.3,
             timeout=LLM_TIMEOUT_SECONDS,
         )
 
@@ -137,9 +166,7 @@ def _get_chat_model():
 
 _INDUSTRY_LIBRARY = {
     Industry.cafe: {
-        "summary": "Cafés lose staff time to repeating the same menu, allergen "
-        "and recommendation answers. A WhatsApp-based AI assistant can absorb "
-        "that load and even lift average order value.",
+        "summary": "Cafés lose staff time to repeating the same menu, allergen and recommendation answers. A WhatsApp-based AI assistant can absorb that load and even lift average order value.",
         "solutions": [
             AISolution(
                 title="WhatsApp Menu & FAQ Assistant",
@@ -180,9 +207,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.restaurant: {
-        "summary": "Restaurants juggle reservations, repeat menu questions and "
-        "inconsistent service quality across shifts. AI can standardize the "
-        "first response while staff focus on the table.",
+        "summary": "Restaurants juggle reservations, repeat menu questions and inconsistent service quality across shifts. AI can standardize the first response while staff focus on the table.",
         "solutions": [
             AISolution(
                 title="Reservation & FAQ Bot",
@@ -223,52 +248,48 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.hospital: {
-        "summary": "Hospitals and clinics field a high volume of repetitive "
-        "patient questions and paperwork. An AI assistant reduces front-desk "
-        "load while keeping every clinical decision with staff.",
+        "summary": "Hospitals and clinics field a high volume of repetitive patient questions, OPD timing inquiries, and claims paperwork. An AI assistant reduces front-desk load while keeping clinical decisions with medical staff.",
         "solutions": [
             AISolution(
-                title="Patient FAQ & Appointment Assistant",
+                title="Patient FAQ & OPD Appointment Assistant",
                 category=SolutionCategory.quick_win,
-                problem_addressed="Reception fields the same questions about timings, doctors and documents needed.",
-                how_it_works="WhatsApp assistant answers common questions and books/reschedules appointments, escalating anything medical to staff.",
+                problem_addressed="Reception repeatedly fields the same questions about OPD timings, doctor availability, and registration paperwork.",
+                how_it_works="WhatsApp/Web assistant answers OPD schedule questions and books appointments into your hospital calendar 24/7.",
                 estimated_hours_saved_weekly=10,
                 estimated_cost_saved_weekly_inr=5000,
             ),
             AISolution(
-                title="Policy & SOP Knowledge Search",
+                title="RAG Clinical Protocol & Insurance Search Assistant",
                 category=SolutionCategory.high_impact,
-                problem_addressed="Staff waste time searching printed manuals for protocols and insurance policies.",
-                how_it_works="A RAG-based search system lets staff ask questions in plain language and get the exact policy passage, with a source citation.",
-                estimated_hours_saved_weekly=5,
-                estimated_cost_saved_weekly_inr=4000,
+                problem_addressed="Nurses and admin staff waste time searching printed binders for treatment SOPs and TPA insurance policies.",
+                how_it_works="Staff search clinical guidelines and TPA insurance rules in plain language to get instant cited answers.",
+                estimated_hours_saved_weekly=6,
+                estimated_cost_saved_weekly_inr=4500,
             ),
             AISolution(
-                title="Post-Visit Follow-up Routing",
+                title="Automated Patient Onboarding & Claims Extraction Pipeline",
                 category=SolutionCategory.workflow_automation,
-                problem_addressed="Follow-up calls and reminders are inconsistent, hurting patient outcomes.",
-                how_it_works="Automatically schedules and sends follow-up reminders, routing any concerning response to a nurse.",
-                estimated_hours_saved_weekly=4,
-                estimated_cost_saved_weekly_inr=2500,
+                problem_addressed="Paper registration forms and TPA insurance approval letters are re-typed manually into HMIS software.",
+                how_it_works="Multimodal OCR extracts structured patient data from form scans and pushes clean records into HMIS automatically.",
+                estimated_hours_saved_weekly=8,
+                estimated_cost_saved_weekly_inr=6000,
             ),
         ],
         "before": [
             "Patient calls or visits reception with a routine question",
-            "Staff pause clinical/admin work to answer",
-            "Policy lookups happen by flipping through printed manuals",
-            "Follow-ups are manual and often skipped",
+            "Staff pause clinical/admin work to answer or check doctor availability",
+            "Insurance policy lookups happen by flipping through printed binders",
+            "Registration forms and TPA letters are re-typed manually into HMIS",
         ],
         "after": [
-            "Patient messages the AI assistant on WhatsApp",
-            "Routine questions and bookings are handled instantly",
-            "Staff search policies in plain language with cited answers",
-            "Follow-ups are scheduled automatically; humans confirm care decisions",
+            "Patient messages the AI assistant on WhatsApp anytime for OPD info & booking",
+            "Routine questions and appointments are handled automatically 24/7",
+            "Staff search clinical SOPs and insurance rules in plain language",
+            "Registration scans and TPA bills are extracted automatically; staff review and confirm",
         ],
     },
     Industry.hotel: {
-        "summary": "Hotels get the same pre-stay and in-stay questions on "
-        "repeat across every channel. AI assistants can answer instantly "
-        "while staff focus on guests physically present.",
+        "summary": "Hotels get the same pre-stay and in-stay questions on repeat across every channel. AI assistants can answer instantly while staff focus on guests physically present.",
         "solutions": [
             AISolution(
                 title="Pre-Stay & In-Stay Concierge Bot",
@@ -309,9 +330,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.hr: {
-        "summary": "HR teams answer the same policy questions dozens of "
-        "times a month. An internal assistant frees them for higher-value "
-        "people work.",
+        "summary": "HR teams answer the same policy questions dozens of times a month. An internal assistant frees them for higher-value people work.",
         "solutions": [
             AISolution(
                 title="HR Policy Q&A Assistant",
@@ -352,9 +371,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.retail: {
-        "summary": "Retail shops repeat the same product and stock questions "
-        "constantly. AI can qualify and guide customers before a staff "
-        "member ever needs to step in.",
+        "summary": "Retail shops repeat the same product and stock questions constantly. AI can qualify and guide customers before a staff member ever needs to step in.",
         "solutions": [
             AISolution(
                 title="WhatsApp Product Assistant",
@@ -395,8 +412,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.real_estate: {
-        "summary": "Real estate teams lose leads to slow response times on "
-        "repetitive listing questions. AI can qualify and respond instantly.",
+        "summary": "Real estate teams lose leads to slow response times on repetitive listing questions. AI can qualify and respond instantly.",
         "solutions": [
             AISolution(
                 title="Listing Q&A & Lead Qualifier",
@@ -437,9 +453,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.education: {
-        "summary": "Schools and coaching centers answer the same admissions "
-        "and schedule questions repeatedly. AI can handle first-line "
-        "queries so staff focus on teaching.",
+        "summary": "Schools and coaching centers answer the same admissions and schedule questions repeatedly. AI can handle first-line queries so staff focus on teaching.",
         "solutions": [
             AISolution(
                 title="Admissions & FAQ Assistant",
@@ -480,9 +494,7 @@ _INDUSTRY_LIBRARY = {
         ],
     },
     Industry.other: {
-        "summary": "Most service businesses share the same pattern: staff "
-        "time drains into repeating answers and routing routine requests. "
-        "AI can absorb the repeatable layer while people handle judgment calls.",
+        "summary": "Most service businesses share the same pattern: staff time drains into repeating answers and routing routine requests. AI can absorb the repeatable layer while people handle judgment calls.",
         "solutions": [
             AISolution(
                 title="Customer FAQ Assistant",
@@ -534,14 +546,34 @@ def _build_fallback_audit(payload: AuditRequest) -> AuditResponse:
     if payload.biggest_bottleneck:
         summary += f" You flagged '{payload.biggest_bottleneck}' as a bottleneck — that's addressed below."
 
-    solutions: List[AISolution] = [s.model_copy() for s in profile["solutions"]]
+    # Attempt to retrieve & rank personalized solutions via RAG Solution Engine
+    solutions: List[AISolution] = []
+    try:
+        from app.engine.solution_engine import discover_and_rank_solutions
+        ranked_sols = discover_and_rank_solutions(payload)
+        for r_sol in ranked_sols:
+            solutions.append(
+                AISolution(
+                    title=r_sol.title,  # Clean title without concatenated score string
+                    category=r_sol.category,
+                    problem_addressed=r_sol.problem_addressed,
+                    how_it_works=r_sol.how_it_works,
+                    estimated_hours_saved_weekly=r_sol.estimated_hours_saved_weekly,
+                    estimated_cost_saved_weekly_inr=r_sol.estimated_cost_saved_weekly_inr,
+                )
+            )
+    except Exception as err:
+        print(f"[AUDIT ENGINE WARNING]: RAG discovery fallback to static profile ({err})")
+        solutions = []
 
-    # Lightly personalize the Quick Win using the visitor's own words, if given.
-    if payload.common_customer_questions:
-        top_q = payload.common_customer_questions[0]
-        solutions[0].problem_addressed = (
-            f"Staff repeatedly answer questions like \"{top_q}\"."
-        )
+    # Fallback to static industry profile if RAG returned fewer than 3 solutions
+    if len(solutions) < 3:
+        solutions = [s.model_copy() for s in profile["solutions"]]
+        if payload.common_customer_questions:
+            top_q = payload.common_customer_questions[0]
+            solutions[0].problem_addressed = (
+                f"Staff repeatedly answer questions like \"{top_q}\"."
+            )
 
     return AuditResponse(
         industry=payload.industry,
@@ -553,3 +585,41 @@ def _build_fallback_audit(payload: AuditRequest) -> AuditResponse:
             after_steps=profile["after"],
         ),
     )
+
+
+def format_audit_response(audit_data: dict) -> str:
+    """Formats audit JSON into the exact string used across UI & Chat."""
+    business = audit_data.get("business_name", "Your Business")
+    summary = audit_data.get("executive_summary") or audit_data.get("summary", "")
+    opportunities = audit_data.get("solutions") or audit_data.get("opportunities", [])
+
+    output = f"### Audit Complete: {business}\n\n"
+    if summary:
+        output += f"{summary}\n\n"
+    
+    if opportunities:
+        output += "#### Opportunities Found:\n\n"
+        for opp in opportunities:
+            title = opp.get("title") or opp.get("solution_name", "")
+            category = opp.get("category") or opp.get("type", "Opportunity")
+            problem = opp.get("problem_addressed") or opp.get("problem", "")
+            how = opp.get("how_it_works") or opp.get("solution", "")
+            if isinstance(how, list):
+                how = " ".join(how)
+            
+            hours = opp.get("estimated_hours_saved_weekly") or opp.get("time_saved", "")
+            cost = opp.get("estimated_cost_saved_weekly_inr") or opp.get("money_saved", "")
+            
+            impact_str = ""
+            if hours:
+                impact_str += f"~{hours} hrs/week saved"
+            if cost:
+                impact_str += f" | ~₹{cost:,}/week saved" if isinstance(cost, (int, float)) else f" | {cost}"
+
+            output += (
+                f"**{title}** (`{category}`)\n"
+                f"* **Problem:** {problem}\n"
+                f"* **How it works:** {how}\n"
+                f"* **Impact:** {impact_str.strip(' |')}\n\n"
+            )
+    return output.strip()

@@ -1,0 +1,395 @@
+[
+  {
+    "solution_id": "SOL_001",
+    "solution_name": "RAG Customer Support & FAQ Assistant",
+    "problem": [
+      "repetitive customer questions",
+      "high support workload",
+      "slow customer response",
+      "staff spending hours answering WhatsApp messages"
+    ],
+    "best_for": ["cafe", "restaurant", "hotel", "retail", "education", "other"],
+    "use_cases": [
+      "Pricing inquiries",
+      "Opening hours and location",
+      "Product or menu questions",
+      "Policy and service options",
+      "Availability checks"
+    ],
+    "how_it_works": [
+      "Ingest business FAQ and product documentation",
+      "Generate vector embeddings",
+      "Retrieve exact grounded context on customer query",
+      "Generate clean, friendly response with source grounding"
+    ],
+    "required_data": ["FAQ list", "Product or menu catalog", "Business details", "Operating policies"],
+    "integrations": ["WhatsApp", "Website Chat", "Instagram DM", "CRM"],
+    "complexity": "low",
+    "implementation_time": "1-2 weeks",
+    "expected_benefits": [
+      "Save 8-12 hours per week of support staff time",
+      "Instant 24/7 response time",
+      "Consistent, error-free customer communication"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Requires up-to-date business documents",
+      "Must escalate custom negotiations to human staff"
+    ],
+    "category": "Quick Win"
+  },
+  {
+    "solution_id": "SOL_002",
+    "solution_name": "AI Table Reservation & Appointment Booking Concierge",
+    "problem": [
+      "missed bookings during peak hours",
+      "phone lines busy",
+      "manual calendar entry",
+      "double booking errors"
+    ],
+    "best_for": ["restaurant", "hotel", "education"],
+    "use_cases": [
+      "Table reservations",
+      "Consultation appointment scheduling",
+      "Event slot bookings"
+    ],
+    "how_it_works": [
+      "Conversational agent collects party size, date, and preferred slot",
+      "Checks live calendar or reservation system availability",
+      "Confirms booking and sends instant WhatsApp confirmation"
+    ],
+    "required_data": ["Available calendar slots", "Booking rules", "Cancellation policies"],
+    "integrations": ["WhatsApp", "Google Calendar", "POS System", "CRM"],
+    "complexity": "medium",
+    "implementation_time": "2-3 weeks",
+    "expected_benefits": [
+      "Zero missed bookings during busy shifts",
+      "Reduces front-desk call load by 60%",
+      "Automated reminder lowers no-show rates by 40%"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Requires live sync with scheduling calendar"
+    ],
+    "category": "Quick Win"
+  },
+  {
+    "solution_id": "SOL_003",
+    "solution_name": "Personalized AI Recommendation Engine",
+    "problem": [
+      "customers don't know what to order",
+      "low average basket size",
+      "hesitant buyers",
+      "missed upselling opportunities"
+    ],
+    "best_for": ["cafe", "restaurant", "retail", "hotel"],
+    "use_cases": [
+      "Suggesting food and drink pairings based on preferences",
+      "Cross-selling complementary retail items",
+      "Personalized room and amenity upsells during check-in"
+    ],
+    "how_it_works": [
+      "Captures customer preferences (taste, budget, dietary restrictions)",
+      "Matches against catalog metadata and popular combinations",
+      "Surfaces top 2-3 tailored recommendations with compelling reasons"
+    ],
+    "required_data": ["Product/Menu catalog with tags", "Pricing", "Dietary/category attributes"],
+    "integrations": ["WhatsApp Bot", "Digital Menu / QR Code", "POS / E-commerce"],
+    "complexity": "medium",
+    "implementation_time": "2-4 weeks",
+    "expected_benefits": [
+      "15-25% increase in average order value",
+      "Faster decision making for customers",
+      "Delights guests with personalized advice"
+    ],
+    "human_in_loop": false,
+    "limitations": [
+      "Needs rich product tagging metadata"
+    ],
+    "category": "High Impact"
+  },
+  {
+    "solution_id": "SOL_004",
+    "solution_name": "RAG Internal Policy & SOP Knowledge Search",
+    "problem": [
+      "staff waste time searching printed manuals",
+      "inconsistent policy compliance",
+      "slow onboarding for new hires",
+      "repetitive internal HR queries"
+    ],
+    "best_for": ["hr", "hotel", "education", "other"],
+    "use_cases": [
+      "HR policy and leave queries",
+      "Standard operating procedures for hotel shifts",
+      "Compliance and reimbursement rules"
+    ],
+    "how_it_works": [
+      "Indexes company handbooks, policy PDFs, and training docs",
+      "Staff ask questions in plain natural language",
+      "Returns cited answer snippet along with exact page reference"
+    ],
+    "required_data": ["HR Handbook PDFs", "SOP manuals", "Training documentation"],
+    "integrations": ["Slack", "Microsoft Teams", "Internal Web Portal"],
+    "complexity": "medium",
+    "implementation_time": "2-3 weeks",
+    "expected_benefits": [
+      "Saves 5+ hours per employee monthly on manual searches",
+      "Ensures 100% adherence to standard operating procedures",
+      "Accelerates new hire onboarding time by 50%"
+    ],
+    "human_in_loop": false,
+    "limitations": [
+      "Requires clear document structure"
+    ],
+    "category": "High Impact"
+  },
+  {
+    "solution_id": "SOL_005",
+    "solution_name": "Automated Shift & Daily Sales Report Digest",
+    "problem": [
+      "manager spends late nights compiling reports",
+      "manual data entry from POS to spreadsheets",
+      "delayed visibility into daily revenue",
+      "missed operational issues"
+    ],
+    "best_for": ["restaurant", "cafe", "retail", "hotel"],
+    "use_cases": [
+      "End-of-day sales compilation",
+      "Inventory consumption summary",
+      "Staff shift performance digest",
+      "Customer sentiment and feedback summary"
+    ],
+    "how_it_works": [
+      "Extracts transactions from POS/CRM at end of day",
+      "AI summarizes key metrics, revenue trends, and outliers",
+      "Delivers clean executive summary directly to manager's WhatsApp/email"
+    ],
+    "required_data": ["POS transaction logs", "Inventory updates", "Review feeds"],
+    "integrations": ["POS System", "WhatsApp API", "Email", "Google Sheets"],
+    "complexity": "high",
+    "implementation_time": "3-4 weeks",
+    "expected_benefits": [
+      "Saves 4-6 hours weekly of management admin time",
+      "Zero manual reporting errors",
+      "Instant executive visibility into shift performance"
+    ],
+    "human_in_loop": false,
+    "limitations": [
+      "Requires API access to POS or transaction storage"
+    ],
+    "category": "Workflow Automation"
+  },
+  {
+    "solution_id": "SOL_006",
+    "solution_name": "Real Estate Lead Qualification & Site Visit Agent",
+    "problem": [
+      "leads go cold waiting for property details",
+      "agents waste time on unqualified buyers",
+      "manual listing matching",
+      "inconsistent follow-up"
+    ],
+    "best_for": ["real_estate"],
+    "use_cases": [
+      "Qualifying buyer budget, location, and timeline",
+      "Sending property brochures and layout plans",
+      "Scheduling site visits with agents",
+      "Automated lead follow-up"
+    ],
+    "how_it_works": [
+      "Engages new leads immediately on WhatsApp or web",
+      "Asks key qualifying questions (budget, configuration, timeline)",
+      "Matches listings and schedules site visits directly into agent calendars"
+    ],
+    "required_data": ["Property inventory spreadsheet", "Price sheets", "Brochures"],
+    "integrations": ["WhatsApp", "CRM (HubSpot/Zoho)", "Google Calendar"],
+    "complexity": "medium",
+    "implementation_time": "2-3 weeks",
+    "expected_benefits": [
+      "Instant <1 minute lead response time",
+      "3x higher conversion from inquiry to site visit",
+      "Agents focus only on highly qualified buyers"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Complex negotiations handed over to licensed agents"
+    ],
+    "category": "Quick Win"
+  },
+  {
+    "solution_id": "SOL_007",
+    "solution_name": "AI Feedback & Online Review Digest",
+    "problem": [
+      "owner has no time to read every review",
+      "recurring customer complaints get missed",
+      "delayed response to negative feedback",
+      "untracked sentiment trends"
+    ],
+    "best_for": ["cafe", "restaurant", "hotel", "retail"],
+    "use_cases": [
+      "Aggregating Google, Zomato, and TripAdvisor reviews",
+      "Categorizing feedback (Food Quality, Service Speed, Cleanliness)",
+      "Drafting professional responses for manager approval",
+      "Alerting management on urgent negative feedback"
+    ],
+    "how_it_works": [
+      "Scrapes or ingests customer feedback across platforms",
+      "LLM classifies sentiment and extracts core operational themes",
+      "Generates weekly trend report and auto-drafts replies"
+    ],
+    "required_data": ["Review feeds", "Customer survey responses"],
+    "integrations": ["Google Business Profile", "WhatsApp", "Email"],
+    "complexity": "low",
+    "implementation_time": "1-2 weeks",
+    "expected_benefits": [
+      "Identifies recurring service issues before they impact revenue",
+      "Maintains 100% review response rate",
+      "Saves 2-3 hours weekly of manager review time"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Review platform API permissions required"
+    ],
+    "category": "Workflow Automation"
+  },
+  {
+    "solution_id": "SOL_008",
+    "solution_name": "Automated Invoice & Document Extraction Pipeline",
+    "problem": [
+      "manual data entry from paper invoices",
+      "high human error rate in accounting",
+      "delayed vendor payment processing",
+      "lost physical receipts"
+    ],
+    "best_for": ["hr", "retail", "hotel", "other"],
+    "use_cases": [
+      "Extracting vendor name, line items, and totals from PDF invoices",
+      "Receipt extraction for employee expense reimbursements",
+      "Automatic matching against purchase orders"
+    ],
+    "how_it_works": [
+      "OCR and multimodal vision model extracts structured JSON from invoice images/PDFs",
+      "Validates totals and line items against rules",
+      "Pushes structured records into accounting software or database"
+    ],
+    "required_data": ["Sample invoices and purchase orders"],
+    "integrations": ["Tally", "QuickBooks", "Zoho Books", "Email Ingestion"],
+    "complexity": "high",
+    "implementation_time": "3-4 weeks",
+    "expected_benefits": [
+      "Reduces document processing time by 85%",
+      "Eliminates manual entry errors",
+      "Speeds up vendor payment cycles"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Poor document image quality requires manual verification"
+    ],
+    "category": "Workflow Automation"
+  },
+  {
+    "solution_id": "SOL_009",
+    "solution_name": "Patient FAQ & OPD Appointment Assistant",
+    "problem": [
+      "reception fields the same questions about OPD timings",
+      "front desk phone lines busy during peak hours",
+      "repetitive calls about available doctors and required documents",
+      "patient inquiries"
+    ],
+    "best_for": ["hospital"],
+    "use_cases": [
+      "Answering OPD timing and doctor schedule questions",
+      "Automated appointment booking and cancellation",
+      "Providing required document checklists for registration"
+    ],
+    "how_it_works": [
+      "Engages patients on WhatsApp or Clinic Website 24/7",
+      "Answers routine OPD and pricing questions instantly from knowledge base",
+      "Books appointments into hospital EHR calendar and sends confirmation"
+    ],
+    "required_data": ["OPD Schedules", "Doctor specialties list", "Registration FAQs"],
+    "integrations": ["WhatsApp", "EHR System", "Google Calendar"],
+    "complexity": "low",
+    "implementation_time": "1-2 weeks",
+    "expected_benefits": [
+      "Reduces reception call volume by 65%",
+      "Eliminates phone line busy waits for patients",
+      "Saves 10+ staff hours weekly"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Medical emergencies must be routed to clinical staff"
+    ],
+    "category": "Quick Win"
+  },
+  {
+    "solution_id": "SOL_010",
+    "solution_name": "RAG Clinical Protocol & Insurance Search Assistant",
+    "problem": [
+      "staff waste time searching printed medical binders",
+      "inconsistent insurance policy verification",
+      "slow lookup of treatment protocols",
+      "searching scattered PDF manuals"
+    ],
+    "best_for": ["hospital"],
+    "use_cases": [
+      "Instant lookup of medical treatment protocols and SOPs",
+      "Checking TPA and health insurance coverage rules",
+      "Searching hospital administrative guidelines"
+    ],
+    "how_it_works": [
+      "Indexes hospital medical handbooks, SOPs, and insurance guidelines",
+      "Nurses and staff ask natural language queries",
+      "Returns exact grounded answer snippet along with cited page number"
+    ],
+    "required_data": ["Clinical SOP PDFs", "Insurance policy binders", "Hospital guidelines"],
+    "integrations": ["Internal Staff Portal", "Microsoft Teams", "WhatsApp"],
+    "complexity": "medium",
+    "implementation_time": "2-3 weeks",
+    "expected_benefits": [
+      "Saves 6+ hours per nurse/staff member monthly",
+      "100% adherence to standard clinical guidelines",
+      "Faster patient check-in during peak shifts"
+    ],
+    "human_in_loop": false,
+    "limitations": [
+      "Requires structured PDF documentation"
+    ],
+    "category": "High Impact"
+  },
+  {
+    "solution_id": "SOL_011",
+    "solution_name": "Automated Patient Onboarding & Claims Extraction Pipeline",
+    "problem": [
+      "manual data entry from paper registration forms",
+      "slow insurance claim processing",
+      "high human error rate in medical billing",
+      "number of staffs",
+      "staff shortage"
+    ],
+    "best_for": ["hospital"],
+    "use_cases": [
+      "Extracting patient details from government IDs and lab forms",
+      "Parsing TPA insurance approval letters and billing receipts",
+      "Direct sync into Hospital Management Information System (HMIS)"
+    ],
+    "how_it_works": [
+      "Multimodal OCR extracts structured JSON from registration scans and bills",
+      "Validates totals against insurance claim policies",
+      "Pushes verified records straight into HMIS and accounting software"
+    ],
+    "required_data": ["Sample registration forms", "Billing templates", "Insurance letters"],
+    "integrations": ["HMIS System", "Tally", "Email Ingestion"],
+    "complexity": "high",
+    "implementation_time": "3-4 weeks",
+    "expected_benefits": [
+      "Cuts patient check-in paperwork time by 80%",
+      "Accelerates TPA insurance claim processing",
+      "Eliminates manual registration re-typing"
+    ],
+    "human_in_loop": true,
+    "limitations": [
+      "Low quality scans require manual review"
+    ],
+    "category": "Workflow Automation"
+  }
+]

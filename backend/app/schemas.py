@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from enum import Enum
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -41,6 +42,22 @@ class SolutionCategory(str, Enum):
 
 class AuditRequest(BaseModel):
     business_name: Optional[str] = Field(None, description="Name of the business, if provided")
+    # FIX: this field was missing entirely. The frontend already sends
+    # session_id on /api/v1/audit/generate, but Pydantic v2 silently drops
+    # unknown fields (default extra="ignore"), so `payload.session_id`
+    # never existed and every audit fell back to caching under the literal
+    # string "default_session" in app/engine/audit.py. That key never
+    # matches the real session_id the Audit Assistant chat sends later
+    # (e.g. "sess_12345" / "sess_12345_audit_assistant"), so the chatbot
+    # could never find the freshly generated audit -- for ANY industry.
+    session_id: Optional[str] = Field(
+        None,
+        description=(
+            "Frontend session id (getOrCreateSessionId()) sent so the generated "
+            "audit can be cached under the same key the Audit Assistant chatbot "
+            "looks up later. Without this, generate and chat can never sync."
+        ),
+    )
     industry: Industry
     team_size: int = Field(..., ge=1, le=100000, description="Number of employees")
     repetitive_tasks: List[str] = Field(
@@ -95,10 +112,32 @@ AuditResponse.model_rebuild()
 # Engine B — Live Micro-Demo Agents (LangGraph)
 # --------------------------------------------------------------------------
 
+class AuditContext(BaseModel):
+    page: Optional[str] = "audit"
+    step: Optional[int] = 1
+    current_field: Optional[str] = None
+    current_question: Optional[str] = None
+    audit_status: Optional[str] = "in_progress"
+    # FIX: this field was missing. The frontend's getCurrentAuditContext()
+    # sends the full generated audit as audit_context.audit_result on every
+    # chat turn -- this is meant to be the primary, most reliable source of
+    # truth (no session-cache dependency needed at all). Without declaring
+    # it here, Pydantic silently dropped it on every request, so
+    # handle_audit_assistant_message's `getattr(ctx, "audit_result", None)`
+    # was always None and execution fell through to the session cache path.
+    audit_result: Optional[Dict[str, Any]] = None
+    answers: Optional[Dict[str, Any]] = None
+
+
 class ChatRequest(BaseModel):
     session_id: str = Field(description="Stable id for LangGraph MemorySaver thread continuity")
     industry: Industry
     message: str = Field(min_length=1, max_length=2000)
+    audit_context: Optional[AuditContext] = None
+
+
+AuditContext.model_rebuild()
+ChatRequest.model_rebuild()
 
 
 class ChatResponse(BaseModel):

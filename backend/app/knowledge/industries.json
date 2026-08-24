@@ -1,0 +1,56 @@
+{
+  "cafe": {
+    "label": "Café / Bakery",
+    "default_demo": "cafe",
+    "primary_pain_points": ["menu questions", "order delays", "feedback tracking", "upselling"],
+    "recommended_solutions": ["SOL_001", "SOL_003", "SOL_007"]
+  },
+  "restaurant": {
+    "label": "Restaurant / Dining",
+    "default_demo": "restaurant",
+    "primary_pain_points": ["missed reservations", "peak hour calls", "shift reporting", "menu inquiries"],
+    "recommended_solutions": ["SOL_002", "SOL_003", "SOL_005"]
+  },
+  "hospital": {
+    "label": "Hospital / Medical Clinic",
+    "default_demo": "hospital",
+    "primary_pain_points": ["patient FAQs", "appointment bookings", "policy/SOP search", "document processing"],
+    "recommended_solutions": ["SOL_001", "SOL_002", "SOL_004"]
+  },
+  "hotel": {
+    "label": "Hotel / Hospitality",
+    "default_demo": "hotel",
+    "primary_pain_points": ["concierge inquiries", "check-in delays", "upselling amenities", "review tracking"],
+    "recommended_solutions": ["SOL_001", "SOL_003", "SOL_007"]
+  },
+  "hr": {
+    "label": "HR & Administrative Services",
+    "default_demo": "hr",
+    "primary_pain_points": ["repetitive policy questions", "onboarding paperwork", "reimbursement extraction", "approvals"],
+    "recommended_solutions": ["SOL_004", "SOL_008", "SOL_001"]
+  },
+  "retail": {
+    "label": "Retail Shop / Store",
+    "default_demo": "retail",
+    "primary_pain_points": ["stock availability queries", "recommendations", "sales reporting", "invoice entry"],
+    "recommended_solutions": ["SOL_001", "SOL_003", "SOL_005"]
+  },
+  "real_estate": {
+    "label": "Real Estate Agency / Developer",
+    "default_demo": "real_estate",
+    "primary_pain_points": ["slow lead response", "unqualified inquiries", "site visit bookings", "document follow-ups"],
+    "recommended_solutions": ["SOL_006", "SOL_002", "SOL_001"]
+  },
+  "education": {
+    "label": "Education / Coaching Institute",
+    "default_demo": "education",
+    "primary_pain_points": ["admissions FAQs", "course fee queries", "study material lookups", "appointment bookings"],
+    "recommended_solutions": ["SOL_001", "SOL_002", "SOL_004"]
+  },
+  "other": {
+    "label": "General Business Services",
+    "default_demo": "other",
+    "primary_pain_points": ["repetitive customer emails", "document extraction", "knowledge search", "reporting"],
+    "recommended_solutions": ["SOL_001", "SOL_004", "SOL_008"]
+  }
+}

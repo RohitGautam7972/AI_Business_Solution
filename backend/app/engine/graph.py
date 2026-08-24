@@ -1,24 +1,11 @@
 from __future__ import annotations
 
 """
-Engine B — Interactive Micro-Demo Agents, PLUS the independent AI Audit
-Conversion Assistant.
+Engine B — Interactive Micro-Demo Agents.
 
-Two agents live in this file. They are architecturally separate on purpose
-(see AGENT SPEC section 14, "Independence") — they do not share a compiled
-graph, a system prompt, a tool list, or a chat-model getter:
-
-  1. The per-industry demo agents (`run_demo_turn` / `_get_graph_app`) —
-     Powers the "Try the demo" widget on the audit-wizard results page.
-
-  2. The AI Audit Conversion Assistant (`run_audit_assistant_turn` /
-     `_get_audit_graph_app`) — rebuilt below as a proper tool-calling
-     LangGraph agent (see app/tools/audit_assistant_tools.py), with its own
-     Groq-correct chat model getter.
-
-Like Engine A, both degrade gracefully: if no LLM key is configured, or the
-LLM call fails for any reason, a lightweight rule-based responder keeps the
-relevant widget fully interactive with zero setup.
+Powers the "Try the demo" widget on the audit-wizard results page.
+All Audit Conversion Assistant interactions are delegated directly to
+app.engine.assistant_engine to prevent duplicate router logic.
 """
 
 import os
@@ -27,19 +14,19 @@ import traceback
 from typing import Annotated, TypedDict
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph.message import add_messages
 
 from app.schemas import ChatRequest, ChatResponse, Industry
 
-# --------------------------------------------------------------------------
 # Public entry points
-# --------------------------------------------------------------------------
-
 _compiled_graphs: dict = {}
+
+# Active, supported Groq model
+_GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 async def run_demo_turn(payload: ChatRequest) -> ChatResponse:
+    """Engine B: Industry-specific interactive micro-demo agent."""
     if _llm_available():
         try:
             return await _run_with_langgraph(payload)
@@ -50,35 +37,24 @@ async def run_demo_turn(payload: ChatRequest) -> ChatResponse:
 
 
 async def run_audit_assistant_turn(payload: ChatRequest) -> ChatResponse:
-    if _llm_available():
-        try:
-            return await _run_audit_with_langgraph(payload)
-        except Exception as exc:
-            print(f"[AUDIT ASSISTANT LLM ERROR]: {exc}")
-            traceback.print_exc()
-    return _run_audit_rule_based(payload)
+    """Single Source of Truth: Delegated directly to assistant_engine.py."""
+    from app.engine.assistant_engine import handle_audit_assistant_message
+    return await handle_audit_assistant_message(payload)
 
 
 def _llm_available() -> bool:
-    return bool(os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
-
-
-# Groq's model catalog changes over time; override via env var if a model
-# gets deprecated without needing a redeploy of code, just the env var.
-_GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
-_GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+    return bool(
+        os.getenv("GROQ_API_KEY")
+        or os.getenv("OPENAI_API_KEY")
+        or os.getenv("GOOGLE_API_KEY")
+    )
 
 
 # ==========================================================================
-# 1. DEMO ENGINE (Engine B) — UNCHANGED, independent from the audit assistant
+# DEMO ENGINE (Engine B) — Industry Micro-Demos
 # ==========================================================================
 
 class AgentState(TypedDict):
-    messages: Annotated[list[BaseMessage], add_messages]
-    industry: str
-
-
-class AuditAgentState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
     industry: str
 
@@ -113,7 +89,10 @@ async def _run_with_langgraph(payload: ChatRequest) -> ChatResponse:
     config = {"configurable": {"thread_id": payload.session_id}}
 
     result = await app.ainvoke(
-        {"messages": [HumanMessage(content=payload.message)], "industry": payload.industry.value},
+        {
+            "messages": [HumanMessage(content=payload.message)],
+            "industry": payload.industry.value,
+        },
         config=config,
     )
     last = result["messages"][-1]
@@ -125,7 +104,7 @@ async def _run_with_langgraph(payload: ChatRequest) -> ChatResponse:
 
 
 def _get_chat_model():
-    """Demo engine's chat model."""
+    """Demo engine's chat model getter."""
     groq_key = os.getenv("GROQ_API_KEY")
     if groq_key:
         from langchain_groq import ChatGroq
@@ -134,7 +113,9 @@ def _get_chat_model():
             model=_GROQ_MODEL,
             api_key=groq_key,
             temperature=0.6,
+            timeout=8,
         )
+
     openai_key = os.getenv("OPENAI_API_KEY")
     if openai_key:
         from langchain_openai import ChatOpenAI
@@ -143,12 +124,15 @@ def _get_chat_model():
             model="gpt-4o-mini",
             api_key=openai_key,
             temperature=0.6,
+            timeout=8,
         )
+
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     return ChatGoogleGenerativeAI(
         model="gemini-1.5-flash",
         temperature=0.6,
+        timeout=8,
     )
 
 
@@ -171,176 +155,8 @@ def _suggested_replies(industry: Industry) -> list:
 
 
 # ==========================================================================
-# 2. AI AUDIT CONVERSION ASSISTANT — independent agent + its own tools
+# RULE-BASED FALLBACK (Zero setup when offline or missing LLM key)
 # ==========================================================================
-
-def _get_audit_chat_model():
-    """The audit assistant's OWN chat model getter."""
-    groq_key = os.getenv("GROQ_API_KEY")
-    if groq_key:
-        from langchain_groq import ChatGroq
-
-        return ChatGroq(
-            model=_GROQ_MODEL,
-            api_key=groq_key,
-            temperature=0.4,
-        )
-    openai_key = os.getenv("OPENAI_API_KEY")
-    if openai_key:
-        from langchain_openai import ChatOpenAI
-
-        return ChatOpenAI(
-            model="gpt-4o-mini",
-            api_key=openai_key,
-            temperature=0.4,
-        )
-    from langchain_google_genai import ChatGoogleGenerativeAI
-
-    return ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
-        temperature=0.4,
-    )
-
-
-def _get_audit_tools():
-    """Safely fetch audit tools or return empty list if tool file doesn't exist yet."""
-    try:
-        from app.tools.audit_assistant_tools import ALL_AUDIT_ASSISTANT_TOOLS
-        return ALL_AUDIT_ASSISTANT_TOOLS
-    except Exception as e:
-        print(f"[WARNING]: Could not import app.tools.audit_assistant_tools ({e}). Running without custom tools.")
-        return []
-
-
-def _get_audit_graph_app():
-    """Compile a separate audit-assistant graph."""
-    if "audit_app" in _compiled_graphs:
-        return _compiled_graphs["audit_app"]
-
-    from langgraph.checkpoint.memory import MemorySaver
-    from langgraph.graph import END, StateGraph
-    from langgraph.prebuilt import ToolNode, tools_condition
-
-    audit_tools = _get_audit_tools()
-
-    def respond_node(state: AuditAgentState):
-        model = _get_audit_chat_model()
-        if audit_tools:
-            llm = model.bind_tools(audit_tools)
-        else:
-            llm = model
-
-        system = SystemMessage(content=_audit_system_prompt(state["industry"]))
-        history = [system] + list(state["messages"])
-        ai_msg = llm.invoke(history)
-        return {"messages": [ai_msg]}
-
-    workflow = StateGraph(AuditAgentState)
-    workflow.add_node("respond", respond_node)
-
-    if audit_tools:
-        tool_node = ToolNode(audit_tools)
-        workflow.add_node("tools", tool_node)
-        workflow.set_entry_point("respond")
-        workflow.add_conditional_edges("respond", tools_condition, {"tools": "tools", END: END})
-        workflow.add_edge("tools", "respond")
-    else:
-        workflow.set_entry_point("respond")
-        workflow.add_edge("respond", END)
-
-    app = workflow.compile(checkpointer=MemorySaver())
-    _compiled_graphs["audit_app"] = app
-    return app
-
-
-async def _run_audit_with_langgraph(payload: ChatRequest) -> ChatResponse:
-    app = _get_audit_graph_app()
-    config = {"configurable": {"thread_id": payload.session_id}}
-
-    result = await app.ainvoke(
-        {"messages": [HumanMessage(content=payload.message)], "industry": payload.industry.value},
-        config=config,
-    )
-    last = result["messages"][-1]
-    return ChatResponse(
-        session_id=payload.session_id,
-        reply=last.content,
-        suggested_replies=_audit_suggested_replies(payload.industry),
-    )
-
-
-def _audit_system_prompt(industry: str) -> str:
-    base = _RULE_PROFILES.get(Industry(industry), _RULE_PROFILES[Industry.other])
-    return (
-        "You are an AI Audit Assistant embedded on a business website. Your primary purpose is to "
-        "help website visitors understand and complete the company's AI Audit in a clear, friendly, "
-        "and time-saving manner.\n\n"
-        "Guidelines:\n"
-        "1. Give direct, sharp, well-structured answers (use bullet points when explaining features or problems solved).\n"
-        "2. Answer questions about what the audit solves, how it works, and definitions cleanly without repeating generic filler phrases.\n"
-        "3. For greetings, respond politely and explain briefly how you can help.\n"
-        "4. For off-topic questions (sports, trivia, general chat), respond politely with a short friendly note and bridge back to business AI automation.\n"
-        "5. Keep responses concise, helpful, and natural.\n"
-        f"Business context: Industry framing is {industry} ({base['persona']})."
-    )
-
-
-def _audit_suggested_replies(industry: Industry) -> list:
-    return [
-        "✨ Start AI Audit",
-        "What problems does the audit solve?",
-        "How does the audit work?",
-    ]
-
-
-def _run_audit_rule_based(payload: ChatRequest) -> ChatResponse:
-    text = payload.message.strip().lower()
-
-    if text in {"", "hi", "hello", "hey", "start", "hiii", "hii", "hi!"}:
-        reply = (
-            "Hi! 👋 I'm your AI Business Assistant. I can help you discover where AI can save your team time, reduce errors, and simplify repeat work. "
-            "Ask me anything about the audit, or tell me one task your business repeats!"
-        )
-    elif any(phrase in text for phrase in ["problem", "solve", "why audit", "what problem", "what problems"]):
-        reply = (
-            "The AI Audit solves 3 core operational challenges:\n\n"
-            "• ⏱️ **Time Waste**: Pinpoints manual repeat tasks (data entry, scheduling, status updates) taking up team hours.\n"
-            "• ❌ **Human Error**: Identifies error-prone processes that can be standardized with AI.\n"
-            "• 🎯 **Unclear Strategy**: Delivers a clear, prioritized AI roadmap with estimated time savings & before/after workflows!"
-        )
-    elif any(phrase in text for phrase in ["how does", "how it work", "how it works", "how do you help", "how you help", "what do you do", "help"]):
-        reply = (
-            "The free AI Audit works in 3 easy steps:\n\n"
-            "1. Select your industry & team size.\n"
-            "2. Describe your main manual process or bottleneck.\n"
-            "3. Receive an instant AI Implementation Roadmap showing exact tool ideas and before/after workflows!"
-        )
-    elif any(phrase in text for phrase in ["cricket", "batsman", "weather", "movie", "sports", "game"]):
-        reply = (
-            "That's a great topic! While I specialize in business AI & workflow automation rather than general trivia, "
-            "I'd love to help you find out where AI can save your business time and money. Ready to check out the free audit?"
-        )
-    elif any(phrase in text for phrase in ["start", "begin", "go ahead", "let's do it", "let me do it", "i want the audit", "yes", "sure"]):
-        reply = (
-            "Great! The AI Audit reviews your current operations and identifies the most practical opportunities for automation and improvement. "
-            "Ready to start the free audit now?"
-        )
-    else:
-        reply = (
-            "Thanks for sharing! That sounds like an operational area where AI automation can bring high impact. "
-            "Our free AI audit will analyze your process and map out custom recommendations. Shall we start?"
-        )
-
-    return ChatResponse(
-        session_id=payload.session_id,
-        reply=reply,
-        suggested_replies=_audit_suggested_replies(payload.industry),
-    )
-
-
-# --------------------------------------------------------------------------
-# Rule-based fallback (zero-setup, fully interactive without an API key)
-# --------------------------------------------------------------------------
 
 _RULE_PROFILES = {
     Industry.cafe: {
@@ -353,8 +169,10 @@ _RULE_PROFILES = {
             "vegan": "We've got a vegan Banana Oat Muffin and an Almond Milk Latte that pair really well.",
             "price": "Most of our drinks run ₹120–220, and food items are ₹150–350.",
             "hours": "We're open 8 AM to 10 PM every day, including weekends.",
+            "who": "I'm an interactive micro-demo assistant simulating a live café customer ordering bot!",
+            "contact": "In live deployment, I can log customer orders and send WhatsApp updates directly to staff.",
         },
-        "fallback": "Great question — in the real deployment, I'd check your live menu data to answer that precisely. For this demo, try asking about 'sweet', 'strong', 'vegan', 'price', or 'hours'.",
+        "fallback": "Great question! In the real deployment, I'd check your live menu data to answer that precisely. Try asking about 'sweet', 'strong', 'vegan', 'price', or 'hours'.",
         "suggestions": ["What's something sweet?", "Any vegan options?", "What are your hours?"],
     },
     Industry.restaurant: {
@@ -367,6 +185,7 @@ _RULE_PROFILES = {
             "vegetarian": "We've got a full vegetarian section — the Paneer Tikka and Mushroom Risotto are favorites.",
             "price": "Mains range from ₹250–600 depending on the dish.",
             "hours": "We're open for lunch 12–3 PM and dinner 7–11 PM.",
+            "who": "I am a demo AI restaurant concierge assisting guests with reservations and menu advice.",
         },
         "fallback": "In the live version, I'd pull this from your reservation system. For this demo, try 'book a table', 'spicy', 'vegetarian', 'price', or 'hours'.",
         "suggestions": ["Book a table for 4 tonight", "What's spicy on the menu?", "Vegetarian options?"],
@@ -453,6 +272,10 @@ _RULE_PROFILES = {
         "persona": "a general-purpose customer assistant for a small business",
         "greeting": "Hi! I'm a demo AI assistant. Ask me anything a customer might ask your business.",
         "keywords": {
+            "who": "I am an interactive micro-demo AI assistant showing how custom AI agents can automate customer inquiries.",
+            "contact": "In live deployment, I can capture lead details and route requests to your business email or WhatsApp.",
+            "offer": "I can demonstrate instant FAQ responses, product recommendations, and lead qualification.",
+            "do": "I demonstrate how custom AI tools assist your staff and answer routine customer questions 24/7.",
             "hours": "In the live version, I'd answer from your real business hours.",
             "price": "In the live version, I'd answer from your real pricing.",
         },

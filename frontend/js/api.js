@@ -38,9 +38,57 @@ async function _post(path, body) {
 
 function getLocalAssistantReply(payload) {
   const text = (payload.message || "").trim().toLowerCase();
+  const auditResult = payload?.audit_context?.audit_result;
   let reply = "";
+  let suggestions = [
+    "✨ Start AI Audit",
+    "What problems does the audit solve?",
+    "How does the audit work?",
+  ];
 
-  if (!text || ["hi", "hello", "hey", "hiii", "hi!", "hii"].some((g) => text === g)) {
+  // -----------------------------------------------------------------------
+  // 1. POST-AUDIT FALLBACK (If an audit is complete, format the real report)
+  // -----------------------------------------------------------------------
+  if (auditResult || ["summarize", "summary", "report", "my audit", "opportunities"].some((kw) => text.includes(kw))) {
+    if (auditResult) {
+      const bizName = auditResult.business_name || payload?.audit_context?.answers?.business_name || "Your Business";
+      const summary = auditResult.executive_summary || auditResult.summary || "";
+      const solutions = auditResult.solutions || auditResult.opportunities || [];
+      
+      let reportText = `### Audit Complete: ${bizName}\n\n${summary}\n\n`;
+      if (solutions.length > 0) {
+        reportText += `#### Opportunities Found:\n\n`;
+        solutions.forEach((sol) => {
+          const title = sol.title || sol.solution_name || "";
+          const cat = sol.category || sol.type || "Opportunity";
+          const prob = sol.problem_addressed || sol.problem || "";
+          const works = Array.isArray(sol.how_it_works) ? sol.how_it_works.join(" ") : (sol.how_it_works || sol.solution || "");
+          const hrs = sol.estimated_hours_saved_weekly || sol.time_saved || "";
+          const cost = sol.estimated_cost_saved_weekly_inr || sol.money_saved || "";
+          
+          let impact = "";
+          if (hrs) impact += `~${hrs} hrs/week saved`;
+          if (cost) impact += ` | ~₹${typeof cost === "number" ? cost.toLocaleString("en-IN") : cost}/week saved`;
+          
+          reportText += `**${title}** (\`${cat}\`)\n* **Problem:** ${prob}\n* **How it works:** ${works}\n* **Impact:** ${impact.trim(' |')}\n\n`;
+        });
+      }
+
+      return Promise.resolve({
+        session_id: payload.session_id,
+        reply: reportText.trim(),
+        suggested_replies: [
+          "How do we implement the quick wins?",
+          "Tell me more about high impact solutions",
+        ],
+      });
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // 2. PRE-AUDIT / GENERAL FORM HELP FALLBACKS
+  // -----------------------------------------------------------------------
+  if (!text || ["hi", "hello", "hey", "hii", "hi!", "hii"].some((g) => text === g)) {
     reply = "Hi there! 👋 I'm your AI Business Assistant. I can help you discover where AI can save your team time, reduce errors, and simplify repeat work. Ask me anything about the audit!";
   } else if (text.includes("problem") || text.includes("solve") || text.includes("why")) {
     reply = "The AI Audit helps solve 3 main operational challenges:\n\n• ⏱️ **Time Waste**: Identifies manual repeat tasks taking up team hours.\n• ❌ **Human Error**: Pinpoints error-prone workflows that can be standardized.\n• 🎯 **Unclear Strategy**: Gives you a clear, prioritized AI roadmap tailored to your business.";
@@ -59,11 +107,7 @@ function getLocalAssistantReply(payload) {
   return Promise.resolve({
     session_id: payload.session_id,
     reply: reply,
-    suggested_replies: [
-      "✨ Start AI Audit",
-      "What problems does the audit solve?",
-      "How does the audit work?",
-    ],
+    suggested_replies: suggestions,
   });
 }
 
@@ -120,4 +164,4 @@ function getOrCreateSessionId() {
     localStorage.setItem(key, id);
   }
   return id;
-}
+}

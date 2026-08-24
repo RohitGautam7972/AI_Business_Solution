@@ -74,13 +74,13 @@
   .step-panel{display:none;}
   .step-panel.active{display:block;}
 
-  /* Floating Trigger Styling from index.html */
+  /* Floating Trigger Styling - Hidden by default until audit complete */
   .floating-ai-trigger {
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 999;
-    display: flex;
+    display: none !important; /* Strictly hidden during steps 1, 2, and 3 */
     align-items: center;
     gap: 10px;
     padding: 12px 20px;
@@ -94,6 +94,9 @@
     font-size: 0.95rem;
     cursor: pointer;
     transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .floating-ai-trigger.visible {
+    display: flex !important; /* Displayed only when step 4 is reached */
   }
   .floating-ai-trigger:hover {
     transform: translateY(-3px);
@@ -119,12 +122,14 @@
     max-height: calc(80vh - 80px);
     opacity: 0;
     visibility: hidden;
+    display: none !important; /* Strictly hidden during steps 1, 2, and 3 */
     transform: translateY(20px) scale(0.96);
     transform-origin: bottom right;
     transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
     pointer-events: none;
   }
   .chat-panel.open {
+    display: flex !important;
     opacity: 1;
     visibility: visible;
     transform: translateY(0) scale(1);
@@ -519,7 +524,7 @@
   </div>
 </main>
 
-<!-- Floating AI Trigger Button (Matching Index Style) -->
+<!-- Floating AI Trigger Button (Hidden until audit generation) -->
 <button id="asstTrigger" class="floating-ai-trigger" aria-label="Open AI Assistant">
   <span class="ai-sparkle">✨</span>
   <span>AI Assistant</span>
@@ -533,7 +538,7 @@
       <div>
         <div class="chat-header-badge">✨ AI Assistant</div>
         <h3 class="chat-title">Audit Assistant</h3>
-        <p class="chat-sub">Ask questions about your processes or form steps</p>
+        <p class="chat-sub">Ask questions about your processes or audit findings</p>
       </div>
       <button class="chat-close" id="asstClose" aria-label="Close chat">✕</button>
     </div>
@@ -564,14 +569,29 @@
     auditResult: null,
   };
 
+  let currentStep = 1;
+
   const INDUSTRY_LABELS = {
     cafe: "Café", restaurant: "Restaurant", hospital: "Hospital", hotel: "Hotel",
     hr: "HR", retail: "Retail", real_estate: "Real Estate", education: "Education", other: "Business",
   };
 
-  // Pre-select industry from ?industry= query param
   const params = new URLSearchParams(window.location.search);
   const preIndustry = params.get("industry");
+
+  // ---------------- Helper to Toggle Chatbot Visibility ----------------
+  function updateChatbotVisibility() {
+    const trigger = document.getElementById("asstTrigger");
+    const panel = document.getElementById("asstPanel");
+    
+    // Only show chatbot when currentStep is 4 (Audit Complete)
+    if (currentStep === 4) {
+      if (trigger) trigger.classList.add("visible");
+    } else {
+      if (trigger) trigger.classList.remove("visible");
+      if (panel) panel.classList.remove("open"); // Close if open
+    }
+  }
 
   // ---------------- Step navigation ----------------
   const panels = { 1: document.getElementById("step1"), 2: document.getElementById("step2"), 3: document.getElementById("step3") };
@@ -579,10 +599,12 @@
   const progressFill = document.getElementById("progressFill");
 
   function goToStep(n) {
+    currentStep = n;
     Object.values(panels).forEach(p => p.classList.remove("active"));
     panels[n].classList.add("active");
     progressLabel.textContent = `Step ${n} of 3`;
     progressFill.style.width = `${(n / 3) * 100}%`;
+    updateChatbotVisibility();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -611,6 +633,9 @@
   });
   document.getElementById("backTo2").addEventListener("click", () => goToStep(2));
 
+  // Initialize visibility state on page load
+  updateChatbotVisibility();
+
   // ---------------- Submit audit ----------------
   document.getElementById("submitAudit").addEventListener("click", async () => {
     state.repetitiveTasks = document.getElementById("repetitiveTasks").value.split("\n").map(s => s.trim()).filter(Boolean);
@@ -623,6 +648,7 @@
     try {
       const payload = {
         business_name: state.businessName || null,
+        session_id: getOrCreateSessionId(),
         industry: state.industry,
         team_size: state.teamSize,
         repetitive_tasks: state.repetitiveTasks,
@@ -632,11 +658,16 @@
       };
       const result = await Api.generateAudit(payload);
       state.auditResult = result;
+      currentStep = 4; // Audit Complete
+      
       renderResults(result);
       document.getElementById("loadingPanel").classList.remove("active");
       document.getElementById("resultsPanel").classList.add("active");
       progressLabel.textContent = "Audit complete";
       progressFill.style.width = "100%";
+      
+      // Reveal the chatbot now that audit is complete
+      updateChatbotVisibility();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       document.getElementById("loadingText").textContent =
@@ -836,6 +867,24 @@
     asstSendEl.disabled = busy;
   }
 
+  function getCurrentAuditContext() {
+    return {
+      page: "audit_wizard",
+      step: currentStep,
+      audit_status: "completed",
+      audit_result: state.auditResult,
+      answers: {
+        business_name: state.businessName || null,
+        industry: state.industry,
+        team_size: state.teamSize,
+        city: state.city || null,
+        repetitive_tasks: state.repetitiveTasks,
+        common_customer_questions: state.commonQuestions,
+        biggest_bottleneck: state.bottleneck,
+      }
+    };
+  }
+
   async function sendWizardChatMessage(text) {
     if (wizardChatBusy) return;
     const message = text.trim();
@@ -850,6 +899,7 @@
         session_id: wizardChatSessionId,
         industry: state.industry || "other",
         message,
+        audit_context: getCurrentAuditContext(),
       });
       typingEl.remove();
       addAsstChatMessage(res.reply, "bot");
@@ -857,7 +907,7 @@
     } catch (err) {
       typingEl.remove();
       console.error("Audit assistant error:", err);
-      addAsstChatMessage("Sorry, I can't reach the assistant right now (" + (err?.message || "connection failed") + ") — you can still continue the audit below.", "bot");
+      addAsstChatMessage("Sorry, I can't reach the assistant right now (" + (err?.message || "connection failed") + ").", "bot");
     } finally {
       setAsstChatBusy(false);
       asstInputEl.focus();
@@ -869,10 +919,10 @@
     if (!wizardChatStarted) {
       wizardChatStarted = true;
       addAsstChatMessage(
-        "Hi! If any question on this form is unclear, ask me here — I'll explain it in plain language. I won't guess your business details for you.",
+        "Hi! Your AI audit is complete. Ask me any questions about your results or opportunities!",
         "bot"
       );
-      setAsstChatSuggestions(["What does 'repetitive tasks' mean?", "I'm not sure how to answer", "What happens after I submit?"]);
+      setAsstChatSuggestions(["Summarize my audit report", "How do we implement the quick wins?", "Tell me more about high impact solutions"]);
     }
     setTimeout(() => asstInputEl.focus(), 250);
   }

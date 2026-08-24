@@ -1,0 +1,195 @@
+[
+  {
+    "id": "GUIDE_001",
+    "knowledge_type": "audit_guidance",
+    "field": "repetitive_tasks",
+    "question": "What repetitive tasks take the most time?",
+    "definition": "Activities your team performs repeatedly in the exact same or similar way on a daily or weekly basis.",
+    "examples": [
+      "Data entry from emails into spreadsheets",
+      "Answering repetitive customer support or sales inquiry emails",
+      "Generating weekly status and operational reports",
+      "Manual scheduling and appointment confirmations",
+      "Reviewing and tagging invoices or receipts"
+    ],
+    "why_we_ask": "Repeated, structured activities are prime candidates for AI assistance or end-to-end workflow automation.",
+    "good_answer_example": "We spend 3 hours every day manually copying order details from WhatsApp messages into our Excel sheet.",
+    "bad_answer_example": "Everything we do is repetitive.",
+    "follow_up_questions": [
+      "How frequently does this task recur?",
+      "How many hours per week are spent on this?",
+      "Which software tools or formats are involved?"
+    ]
+  },
+  {
+    "id": "GUIDE_002",
+    "knowledge_type": "audit_guidance",
+    "field": "common_customer_questions",
+    "question": "What questions do customers ask repeatedly?",
+    "definition": "Frequent inquiries regarding pricing, operating hours, service options, product specs, or policies.",
+    "examples": [
+      "What are your opening hours and location?",
+      "How much does service X or product Y cost?",
+      "Do you have item Z in stock right now?",
+      "How can I book an appointment or reservation?",
+      "What is your refund or cancellation policy?"
+    ],
+    "why_we_ask": "High-frequency customer questions can be offloaded to an instant 24/7 AI FAQ assistant or WhatsApp concierge.",
+    "good_answer_example": "Customers always ask about our vegan menu items, parking availability, and room booking rates.",
+    "bad_answer_example": "They ask normal questions.",
+    "follow_up_questions": [
+      "On which channels do these questions arrive (WhatsApp, website chat, calls, email)?",
+      "Where does the answer documentation currently live?"
+    ]
+  },
+  {
+    "id": "GUIDE_003",
+    "knowledge_type": "audit_guidance",
+    "field": "biggest_bottleneck",
+    "question": "What is your biggest operational bottleneck?",
+    "definition": "The single stage, handoff, or task that causes delays and restricts your team's overall throughput.",
+    "examples": [
+      "Manager spending 4 hours every evening compiling daily reports",
+      "Slow response times to new leads on WhatsApp causing dropped sales",
+      "Searching printed policy binders or scattered PDF manuals for compliance rules",
+      "Inconsistent follow-ups with potential clients after initial proposals"
+    ],
+    "why_we_ask": "Identifying the primary bottleneck allows us to prioritize high-impact AI interventions over minor tweaks.",
+    "good_answer_example": "Our lead response time is 4+ hours because agents manually check property listing spreadsheets.",
+    "bad_answer_example": "We don't have enough time.",
+    "follow_up_questions": [
+      "Which team members are delayed by this bottleneck?",
+      "What is the financial impact of this delay?"
+    ]
+  },
+  {
+    "id": "GUIDE_004",
+    "knowledge_type": "audit_guidance",
+    "field": "team_size",
+    "question": "What is your current team size?",
+    "definition": "The total number of staff, managers, and operational personnel working in your business.",
+    "examples": [
+      "1-5 employees (Micro business)",
+      "6-20 employees (Small team)",
+      "21-50 employees (Growing SMB)",
+      "50+ employees (Mid-market)"
+    ],
+    "why_we_ask": "Team size dictates the implementation scale, expected labor cost savings, and training approach.",
+    "good_answer_example": "We have 12 full-time staff including 3 front-desk agents and 2 shift managers.",
+    "bad_answer_example": "A few people.",
+    "follow_up_questions": [
+      "How many team members perform repetitive administrative work?"
+    ]
+  },
+  {
+    "id": "GUIDE_005",
+    "knowledge_type": "audit_guidance",
+    "field": "industry",
+    "question": "Which industry best describes your business?",
+    "definition": "The operational sector your business belongs to, such as Café, Hospital, Real Estate, Retail, Hotel, HR, or Education.",
+    "examples": [
+      "Café / Bakery",
+      "Restaurant / Food Service",
+      "Hospital / Medical Clinic",
+      "Hotel / Hospitality",
+      "Real Estate Agency / Developer",
+      "Retail Shop / E-commerce",
+      "Coaching Institute / School"
+    ],
+    "why_we_ask": "Industry selection allows us to retrieve pre-validated domain workflows and tailored micro-demo agents.",
+    "good_answer_example": "Boutique Hotel with 25 rooms and an in-house restaurant.",
+    "bad_answer_example": "Business.",
+    "follow_up_questions": [
+      "Are you primarily B2C or B2B?"
+    ]
+  },
+  {
+    "id": "GUIDE_006",
+    "knowledge_type": "audit_guidance",
+    "field": "quick_win",
+    "question": "What is a Quick Win solution?",
+    "definition": "An AI solution that can be deployed fast (often in under 7 days) with low complexity and immediate time savings.",
+    "examples": [
+      "WhatsApp Menu & FAQ bot",
+      "Customer service auto-responder",
+      "Lead collection form with automated WhatsApp confirmation"
+    ],
+    "why_we_ask": "Quick Wins build confidence by delivering fast ROI with minimal disruption to existing staff routines.",
+    "good_answer_example": "Deploying a WhatsApp FAQ bot to answer opening hours and pricing automatically.",
+    "bad_answer_example": "Rebuilding our entire ERP.",
+    "follow_up_questions": [
+      "Do you already have FAQ documents ready to upload?"
+    ]
+  },
+  {
+    "id": "GUIDE_007",
+    "knowledge_type": "audit_guidance",
+    "field": "high_impact",
+    "question": "What is a High Impact solution?",
+    "definition": "An AI system that fundamentally improves core operations, boosts sales conversion, or saves substantial staff hours.",
+    "examples": [
+      "RAG Internal Knowledge Search over company SOPs",
+      "AI Recommendation Engine for upselling menu items or products",
+      "Automated Patient Triage & Appointment Matcher"
+    ],
+    "why_we_ask": "High Impact solutions drive structural competitive advantages and measurable top-line revenue growth.",
+    "good_answer_example": "Implementing a property matching assistant that qualifies buyers and suggests matching listings in real time.",
+    "bad_answer_example": "A basic contact form.",
+    "follow_up_questions": [
+      "What data sources exist to train or inform this solution?"
+    ]
+  },
+  {
+    "id": "GUIDE_008",
+    "knowledge_type": "audit_guidance",
+    "field": "workflow_automation",
+    "question": "What is Workflow Automation?",
+    "definition": "End-to-end integration connecting multiple software tools and AI models to complete complex multi-step processes automatically.",
+    "examples": [
+      "Pulls POS data at midnight, compiles PDF daily digest, and sends WhatsApp report to management",
+      "Extracts text from vendor invoices and syncs entries into accounting software automatically"
+    ],
+    "why_we_ask": "Workflow Automation eliminates repetitive human handoffs between isolated software applications.",
+    "good_answer_example": "Automating end-of-shift sales reporting directly from our POS system into WhatsApp and Google Sheets.",
+    "bad_answer_example": "Doing manual data entry faster.",
+    "follow_up_questions": [
+      "What software tools need to be connected?"
+    ]
+  },
+  {
+    "id": "GUIDE_009",
+    "knowledge_type": "audit_guidance",
+    "field": "data_availability",
+    "question": "What business data do you currently have available?",
+    "definition": "Existing digital assets such as PDFs, websites, FAQs, spreadsheets, menu items, or CRM database records.",
+    "examples": [
+      "PDF employee policy handbook",
+      "Google Sheet listing property features and prices",
+      "Website FAQ page and product catalog"
+    ],
+    "why_we_ask": "Grounding AI models in your authoritative documents prevents hallucinations and ensures accurate responses.",
+    "good_answer_example": "We have an updated PDF menu and a spreadsheet with item descriptions and prices.",
+    "bad_answer_example": "No data at all.",
+    "follow_up_questions": [
+      "How frequently is this data updated?"
+    ]
+  },
+  {
+    "id": "GUIDE_010",
+    "knowledge_type": "audit_guidance",
+    "field": "human_in_the_loop",
+    "question": "What does Human-in-the-loop mean in AI?",
+    "definition": "A design pattern where AI generates drafts or handles routine tasks, but human staff review or approve non-standard cases.",
+    "examples": [
+      "AI drafts an email response, staff clicks send",
+      "AI answers routine patient FAQs, medical inquiries get routed to a nurse",
+      "AI flags low stock items, manager confirms purchase order"
+    ],
+    "why_we_ask": "Human oversight ensures quality, safety, and customer trust while still saving 80%+ of manual labor.",
+    "good_answer_example": "The AI handles 90% of menu inquiries and routes custom catering quotes to our manager.",
+    "bad_answer_example": "Replacing all human staff with AI.",
+    "follow_up_questions": [
+      "Which specific queries require staff sign-off?"
+    ]
+  }
+]
